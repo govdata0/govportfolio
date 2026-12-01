@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KleanKravingz Packaging Case Study | Govind O'Campo, Product Designer</title>
+    <meta name="description" content="Package design for KleanKravingz fruit gummies: a flavor-coded colorway system, bear mascot, and front and back panels built for shelf impact.">
+    <meta name="author" content="Govind O'Campo">
+    <link rel="canonical" href="https://govportfolio.netlify.app/kk-bags.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Govind O'Campo">
+    <meta property="og:title" content="KleanKravingz Packaging Case Study | Govind O'Campo, Product Designer">
+    <meta property="og:description" content="Package design for KleanKravingz fruit gummies: a flavor-coded colorway system, bear mascot, and front and back panels built for shelf impact.">
+    <meta property="og:image" content="https://govportfolio.netlify.app/kk-bags-all-flavors.png">
+    <meta property="og:url" content="https://govportfolio.netlify.app/kk-bags.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KleanKravingz Packaging Case Study | Govind O'Campo, Product Designer">
+    <meta name="twitter:description" content="Package design for KleanKravingz fruit gummies: a flavor-coded colorway system, bear mascot, and front and back panels built for shelf impact.">
+    <meta name="twitter:image" content="https://govportfolio.netlify.app/kk-bags-all-flavors.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+:root { --red: #E02B20; --red-light: #FF4438; --navy: #0D1B2A; --navy-light: #1B2D45; --cream: #F2F0ED; --white: #FFFFFF; --gray: #666666; --font-display: 'Bebas Neue', sans-serif; --font-body: 'DM Sans', sans-serif; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); background: var(--cream); color: var(--navy); overflow-x: hidden; }
+::selection { background: var(--red); color: var(--white); }
+nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1.25rem 3rem; display: flex; justify-content: space-between; align-items: center; background: rgba(242,240,237,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(13,27,42,0.06); }
+.nav-logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.05em; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; }
+.nav-logo img { height: 72px; width: auto; display: block; }
+.back-link { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.3s ease; }
+.back-link:hover { color: var(--red); }
+.project-hero { padding: 10rem 3rem 5rem; text-align: center; position: relative; overflow: hidden; }
+.project-hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 80% 20%, rgba(224,43,32,0.06) 0%, transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(13,27,42,0.04) 0%, transparent 50%); z-index: 0; }
+.project-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.project-tag { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 1.5rem; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.2s forwards; }
+.project-title { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; color: var(--navy); margin-bottom: 1.5rem; opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s ease 0.4s forwards; }
+.project-subtitle { font-size: 1.15rem; line-height: 1.7; color: var(--gray); max-width: 600px; margin: 0 auto; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.6s forwards; }
+.details-bar { background: var(--navy); padding: 3rem; }
+.details-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.detail-item { text-align: center; }
+.detail-label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red-light); margin-bottom: 0.5rem; }
+.detail-value { font-family: var(--font-display); font-size: 1.25rem; color: var(--white); letter-spacing: 0.03em; }
+.case-section { max-width: 900px; margin: 0 auto; padding: 6rem 3rem; }
+.case-section + .case-section { padding-top: 0; }
+.section-label { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 1.5rem; }
+.section-heading { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); line-height: 1; color: var(--navy); margin-bottom: 2rem; }
+.section-text { font-size: 1.05rem; line-height: 1.8; color: var(--gray); margin-bottom: 1.5rem; }
+.case-img { width: 100%; border-radius: 4px; margin: 2rem 0; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+.case-img-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
+.case-img-grid img { width: 100%; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+.case-embed { width: 100%; border: 1px solid rgba(13,27,42,0.1); border-radius: 8px; margin: 2rem 0; min-height: 500px; }
+.divider { max-width: 900px; margin: 0 auto; padding: 0 3rem; }
+.divider hr { border: none; height: 1px; background: rgba(13,27,42,0.1); }
+.next-project { background: var(--navy); padding: 5rem 3rem; text-align: center; }
+.next-project .section-label { color: var(--red-light); }
+.next-project-name { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--white); text-decoration: none; display: inline-block; transition: color 0.3s ease; }
+.next-project-name:hover { color: var(--red-light); }
+footer { background: var(--red); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-email { color: var(--white); font-size: 0.9rem; font-style: italic; }
+.footer-email a { color: var(--white); text-decoration: none; font-style: normal; font-weight: 500; }
+.footer-email a:hover { text-decoration: underline; }
+.footer-copy { color: #FFFFFF; font-size: 0.85rem; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 768px) { .nav-logo img { height: 56px; } nav { padding: 1rem 1.5rem; } .project-hero { padding: 8rem 1.5rem 3rem; } .details-grid { grid-template-columns: 1fr 1fr; } .case-section { padding: 4rem 1.5rem; } .case-img-grid { grid-template-columns: 1fr; } .next-project { padding: 4rem 1.5rem; } footer { flex-direction: column; gap: 0.75rem; text-align: center; padding: 1.5rem; } }
+
+.glance { max-width: 900px; margin: 0 auto; padding: 3.5rem 3rem 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.glance-item { border-top: 3px solid var(--red); padding-top: 1rem; min-width: 0; }
+.glance-label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-bottom: 0.5rem; }
+.glance-text { font-size: 1rem; line-height: 1.6; color: var(--navy); }
+@media (max-width: 768px) { .glance { grid-template-columns: 1fr; padding: 2.5rem 1.5rem 0; gap: 1.5rem; } }
+
+/* contrast-aa */
+.project-tag, .case-section .section-label, .glance-label, .page-guide-chips a b, .section-nav a.active { color: #C4231A; }
+/* browse-kit 2 */
+.page-guide { max-width: 900px; margin: 0 auto; padding: 2.5rem 3rem 0; }
+.page-guide-meta { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.9rem; }
+.page-guide-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.page-guide-chips a { font-size: 0.82rem; font-weight: 500; color: var(--navy); text-decoration: none; border: 1px solid rgba(13,27,42,0.18); border-radius: 999px; padding: 0.35rem 0.85rem; background: rgba(255,255,255,0.6); transition: all 0.2s ease; }
+.page-guide-chips a:hover { border-color: var(--red); color: var(--red); }
+.page-guide-chips a b { color: var(--red); font-weight: 600; margin-right: 0.35rem; }
+@media (max-width: 768px) { .page-guide { padding: 2rem 1.5rem 0; } }
+.zoom-lb { flex-direction: column; gap: 0.9rem; }
+.zoom-lb img { max-height: 84vh; }
+.zoom-cap { color: rgba(255,255,255,0.85); font-size: 0.9rem; text-align: center; max-width: 90vw; }
+.zoom-cap span { color: var(--red-light); font-weight: 600; letter-spacing: 0.1em; margin-right: 0.6rem; }
+.zoom-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: rgba(13,27,42,0.6); color: #fff; font-size: 1.2rem; cursor: pointer; }
+.zoom-arrow:hover { background: var(--red); border-color: var(--red); }
+.zoom-arrow.p { left: 1rem; } .zoom-arrow.n { right: 1rem; }
+/* browse-kit */
+.read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--red); z-index: 1100; }
+.case-section { scroll-margin-top: 120px; }
+.section-nav { position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%); z-index: 900; display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-end; }
+.section-nav a { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+.section-nav .t { opacity: 0; max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(242,240,237,0.92); padding: 0.15rem 0.45rem; border-radius: 3px; transition: opacity 0.2s ease; }
+.section-nav:hover .t, .section-nav a.active .t, .section-nav a:focus-visible .t { opacity: 1; }
+.section-nav i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--gray); background: var(--cream); flex: 0 0 auto; transition: all 0.2s ease; }
+.section-nav a.active { color: var(--red); }
+.section-nav a.active i { background: var(--red); border-color: var(--red); transform: scale(1.25); }
+@media (max-width: 1360px) { .section-nav { display: none; } }
+img.zoom-on { cursor: zoom-in; }
+.zoom-lb { position: fixed; inset: 0; background: rgba(13,27,42,0.94); display: none; align-items: center; justify-content: center; z-index: 3000; cursor: zoom-out; padding: 1.5rem; }
+.zoom-lb.open { display: flex; }
+.zoom-lb img { max-width: 97vw; max-height: 94vh; object-fit: contain; border-radius: 6px; }
+.project-pager-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.pager-link { text-decoration: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.pager-link.prev { text-align: left; align-items: flex-start; }
+.pager-link.next { text-align: right; align-items: flex-end; }
+.pager-label { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red-light); }
+.pager-name { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.75rem); line-height: 1.05; color: var(--white); transition: color 0.3s ease; }
+.pager-link:hover .pager-name { color: var(--red-light); }
+.pager-all { display: inline-block; margin-top: 2.5rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; }
+.pager-all:hover { color: var(--white); }
+@media (max-width: 640px) { .project-pager-inner { grid-template-columns: 1fr; gap: 2.25rem; } .pager-link.next { text-align: left; align-items: flex-start; } }
+</style>
+</head>
+<body>
+    <nav><a href="index.html" class="nav-logo"><img src="go-logo.png" alt="Govind O'Campo"></a><a href="index.html#portfolio" class="back-link">&#8592; Back to Portfolio</a></nav>
+
+    <section class="project-hero">
+        <div class="project-hero-content">
+            <p class="project-tag">Package Design</p>
+            <h1 class="project-title">KleanKravingz Bags</h1>
+            <p class="project-subtitle">Designing standout product packaging for a line of health-conscious protein gummy snacks.</p>
+        </div>
+    </section>
+
+    <div class="details-bar">
+        <div class="details-grid">
+            <div class="detail-item"><p class="detail-label">Role</p><p class="detail-value">Founder</p></div>
+            <div class="detail-item"><p class="detail-label">Timeline</p><p class="detail-value">2025 to Present</p></div>
+            <div class="detail-item"><p class="detail-label">Tools</p><p class="detail-value">Illustrator, Photoshop</p></div>
+            <div class="detail-item"><p class="detail-label">Type</p><p class="detail-value">Package Design</p></div>
+        </div>
+    </div>
+
+    <div class="glance" aria-label="At a glance">
+        <div class="glance-item"><p class="glance-label">Problem</p><p class="glance-text">The bags had to say “clean ingredients” and “fun” at a glance, on a shelf and on a phone screen.</p></div>
+        <div class="glance-item"><p class="glance-label">What I did</p><p class="glance-text">Designed a flavor-coded colorway system, the bear mascot layout, and front and back panels.</p></div>
+        <div class="glance-item"><p class="glance-label">Outcome</p><p class="glance-text">Four flavors plus a variety pack, in a system that scales to a new flavor by swapping one colorway.</p></div>
+    </div>
+
+    <div class="case-section">
+        <img src="kk-bags.png" alt="KleanKravingz Bags" class="case-img reveal">
+    </div>
+
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">01</p>
+        <h2 class="section-heading">The Problem</h2>
+        <p class="section-text">Health-focused gummy packaging tends to fall into two camps: clinical supplement-style bags that feel medicinal, or candy-aisle designs that undermine nutritional credibility. KleanKravingz needed packaging that simultaneously communicated &ldquo;clean ingredients&rdquo; and &ldquo;irresistibly fun&rdquo;, standing out in both DTC unboxing and retail shelf environments.</p>
+        <p class="section-text">The packaging also needed to clearly convey key selling points at a glance: 10g protein, 0g added sugars, no artificial sweeteners, and real fruit ingredients. Shoppers make split-second decisions, so the hierarchy of information was critical.</p>
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">02</p>
+        <h2 class="section-heading">Research &amp; Discovery</h2>
+        <p class="section-text">I studied top-performing DTC snack packaging across brands like SmartSweets, Unreal Candy, and Hu Kitchen. The analysis revealed that bold, saturated colorways with clear nutritional callouts drove the strongest shelf presence.</p>
+        <p class="section-text">I tested the designs informally, sharing them by phone and in person with people at my climbing gym and asking for their first impressions: which details drew them in, and what conclusions they drew from the bag. The hand-drawn logotype paired with the illustrated bear created a brand mark recognizable even at thumbnail size on mobile.</p>
+        <iframe src="kk-bags-brand-colors.html" class="case-embed reveal" title="KK Bags Color System"></iframe>
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">03</p>
+        <h2 class="section-heading">The Solution</h2>
+        <p class="section-text"><strong>Color Strategy:</strong> Each flavor gets its own vibrant colorway while sharing the same brand foundation. Pink Lemonade uses the signature magenta, Royal Berry gets a deep purple, Strawberry Tart a bold red, and Lemonade a bright yellow. This system creates family cohesion on shelf while making each SKU instantly identifiable.</p>
+        <p class="section-text"><strong>Front &amp; Back Panel Design:</strong> The front leads with &ldquo;Feel Good. Eat Klean.&rdquo; at top left, the custom logotype at center, and nutritional proof points (Zero artificial dyes, 0g added sugars) at bottom. The back panel features &ldquo;Finally, A Snack You Don't Have to Hide&rdquo; with full Klean Ingredients breakdown, nutrition facts, and QR code linking to @KleanKravingz social channels.</p>
+        <img src="kk-bags-all-flavors.png" alt="All KleanKravingz bag designs - front and back" class="case-img">
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">04</p>
+        <h2 class="section-heading">Results &amp; Impact</h2>
+        <p class="section-text">The packaging launched across four flavors plus a variety pack. The bold colorways and bear mascot have become the most recognizable elements of the brand. One customer told me her daughter walked straight over to the snack bar because of the bag: the bright colors, the gummy bear mascot, and the illustrations for each flavor that made it look as tasty as it is.</p>
+        <p class="section-text">The design system scales easily to new flavors, simply swap the colorway and flavor name while maintaining the core layout. The bags are manufactured as stand-up pouches with resealable tops, balancing premium shelf presence with practical functionality.</p>
+        <img src="kk-bags.png" alt="KleanKravingz Pink Lemonade Bag" class="case-img" style="max-width:400px;margin:2rem auto;display:block;">
+    </div>
+
+    <div class="next-project project-pager">
+        <div class="project-pager-inner">
+            <a href="klean-kravingz.html" class="pager-link prev"><span class="pager-label">&#8592; Previous project</span><span class="pager-name">KleanKravingz Website</span></a>
+            <a href="seed-to-serve.html" class="pager-link next"><span class="pager-label">Next project &#8594;</span><span class="pager-name">Seed to Serve LA</span></a>
+        </div>
+        <a href="index.html#portfolio" class="pager-all">All projects</a>
+    </div>
+
+    <footer>
+        <p class="footer-email">Email me: <a href="mailto:govdata0@gmail.com">govdata0@gmail.com</a></p>
+        <p class="footer-copy">&copy; 2026 by Govind O'Campo</p>
+    </footer>
+
+    <script>
+        var observer = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+    </script>
+    <script>
+    (function () {
+        var bar = document.createElement('div'); bar.className = 'read-progress'; document.body.appendChild(bar);
+        var heads = Array.prototype.slice.call(document.querySelectorAll('.case-section h2.section-heading'));
+        var nav = document.createElement('div'); nav.className = 'section-nav'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Sections on this page');
+        var links = heads.map(function (h, i) {
+            var sec = h.closest('.case-section'); sec.id = sec.id || 'section-' + (i + 1);
+            var a = document.createElement('a'); a.href = '#' + sec.id;
+            var t = document.createElement('span'); t.className = 't'; t.textContent = h.textContent;
+            a.appendChild(t); a.appendChild(document.createElement('i')); nav.appendChild(a);
+            a.addEventListener('click', function (e) { e.preventDefault(); sec.scrollIntoView({ behavior: 'smooth' }); });
+            return { a: a, sec: sec };
+        });
+        if (links.length > 1) document.body.appendChild(nav);
+        function update() {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%';
+            var current = -1;
+            links.forEach(function (l, i) { if (l.sec.getBoundingClientRect().top < window.innerHeight * 0.45) current = i; });
+            links.forEach(function (l, i) { l.a.classList.toggle('active', i === current); });
+        }
+        window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+        var lb = document.createElement('div'); lb.className = 'zoom-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Image viewer');
+        var big = document.createElement('img'); big.alt = 'Expanded view'; var cap = document.createElement('p'); cap.className = 'zoom-cap';
+        var bp = document.createElement('button'); bp.className = 'zoom-arrow p'; bp.setAttribute('aria-label', 'Previous image'); bp.innerHTML = '&#8592;';
+        var bn = document.createElement('button'); bn.className = 'zoom-arrow n'; bn.setAttribute('aria-label', 'Next image'); bn.innerHTML = '&#8594;';
+        lb.appendChild(big); lb.appendChild(cap); lb.appendChild(bp); lb.appendChild(bn); document.body.appendChild(lb);
+        var shots = [], at = 0;
+        function show(i) {
+            at = (i + shots.length) % shots.length; var im = shots[at]; big.src = im.src; big.alt = im.alt;
+            cap.textContent = ''; var s = document.createElement('span'); s.textContent = (at + 1) + ' / ' + shots.length; cap.appendChild(s); cap.appendChild(document.createTextNode(im.alt));
+            bp.style.display = bn.style.display = shots.length > 1 ? '' : 'none'; lb.classList.add('open');
+        }
+        function close() { lb.classList.remove('open'); big.src = ''; }
+        lb.addEventListener('click', close);
+        bp.addEventListener('click', function (e) { e.stopPropagation(); show(at - 1); });
+        bn.addEventListener('click', function (e) { e.stopPropagation(); show(at + 1); });
+        document.addEventListener('keydown', function (e) {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1);
+        });
+        document.querySelectorAll('.case-section img, .phone-row img, .case-img-grid img').forEach(function (im) {
+            if (im.classList.contains('zoomable') || im.closest('a')) return;
+            im.classList.add('zoom-on'); var i = shots.push(im) - 1;
+            im.addEventListener('click', function () { show(i); });
+        });
+        var guide = document.createElement('div'); guide.className = 'page-guide';
+        var words = 0; document.querySelectorAll('.case-section').forEach(function (s) { words += s.textContent.trim().split(/\s+/).length; });
+        var mins = Math.max(1, Math.round(words / 200)), pics = document.querySelectorAll('img.zoom-on, img.zoomable').length;
+        var meta = document.createElement('p'); meta.className = 'page-guide-meta';
+        meta.textContent = 'Project 5 of 6 \u00b7 ' + mins + ' min read' + (pics ? ' \u00b7 ' + pics + (pics === 1 ? ' image' : ' images') + ', click to enlarge' : '');
+        guide.appendChild(meta);
+        var chips = document.createElement('div'); chips.className = 'page-guide-chips'; chips.setAttribute('role', 'navigation'); chips.setAttribute('aria-label', 'Jump to a section');
+        links.forEach(function (l, i) {
+            var a = document.createElement('a'); a.href = '#' + l.sec.id; var b = document.createElement('b'); b.textContent = '0' + (i + 1);
+            a.appendChild(b); a.appendChild(document.createTextNode(l.sec.querySelector('h2.section-heading').textContent));
+            a.addEventListener('click', function (e) { e.preventDefault(); l.sec.scrollIntoView({ behavior: 'smooth' }); });
+            chips.appendChild(a);
+        });
+        if (links.length > 1) guide.appendChild(chips);
+        var anchor = document.querySelector('.glance') || document.querySelector('.details-bar');
+        if (anchor) anchor.insertAdjacentElement('afterend', guide);
+    })();
+    </script>
+</body>
+</html>

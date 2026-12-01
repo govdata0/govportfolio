@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KleanKravingz Website Case Study | Govind O'Campo, Product Designer</title>
+    <meta name="description" content="Designing the Shopify storefront for KleanKravingz, a health-conscious gummy brand: a mobile-first checkout with 78% cart-to-checkout retention and 100% sell-through in year one.">
+    <meta name="author" content="Govind O'Campo">
+    <link rel="canonical" href="https://govportfolio.netlify.app/klean-kravingz.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Govind O'Campo">
+    <meta property="og:title" content="KleanKravingz Website Case Study | Govind O'Campo, Product Designer">
+    <meta property="og:description" content="Designing the Shopify storefront for KleanKravingz, a health-conscious gummy brand: a mobile-first checkout with 78% cart-to-checkout retention and 100% sell-through in year one.">
+    <meta property="og:image" content="https://govportfolio.netlify.app/kk-hero-screenshot.png">
+    <meta property="og:url" content="https://govportfolio.netlify.app/klean-kravingz.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KleanKravingz Website Case Study | Govind O'Campo, Product Designer">
+    <meta name="twitter:description" content="Designing the Shopify storefront for KleanKravingz, a health-conscious gummy brand: a mobile-first checkout with 78% cart-to-checkout retention and 100% sell-through in year one.">
+    <meta name="twitter:image" content="https://govportfolio.netlify.app/kk-hero-screenshot.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+:root { --red: #E02B20; --red-light: #FF4438; --navy: #0D1B2A; --navy-light: #1B2D45; --cream: #F2F0ED; --white: #FFFFFF; --gray: #666666; --font-display: 'Bebas Neue', sans-serif; --font-body: 'DM Sans', sans-serif; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); background: var(--cream); color: var(--navy); overflow-x: hidden; }
+::selection { background: var(--red); color: var(--white); }
+nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1.25rem 3rem; display: flex; justify-content: space-between; align-items: center; background: rgba(242,240,237,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(13,27,42,0.06); }
+.nav-logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.05em; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; }
+.nav-logo img { height: 72px; width: auto; display: block; }
+.back-link { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.3s ease; }
+.back-link:hover { color: var(--red); }
+.project-hero { padding: 10rem 3rem 5rem; text-align: center; position: relative; overflow: hidden; }
+.project-hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 80% 20%, rgba(224,43,32,0.06) 0%, transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(13,27,42,0.04) 0%, transparent 50%); z-index: 0; }
+.project-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.project-tag { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 1.5rem; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.2s forwards; }
+.project-title { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; color: var(--navy); margin-bottom: 1.5rem; opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s ease 0.4s forwards; }
+.project-subtitle { font-size: 1.15rem; line-height: 1.7; color: var(--gray); max-width: 600px; margin: 0 auto; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.6s forwards; }
+.details-bar { background: var(--navy); padding: 3rem; }
+.details-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.detail-item { text-align: center; }
+.detail-label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red-light); margin-bottom: 0.5rem; }
+.detail-value { font-family: var(--font-display); font-size: 1.25rem; color: var(--white); letter-spacing: 0.03em; }
+.case-section { max-width: 900px; margin: 0 auto; padding: 6rem 3rem; }
+.case-section + .case-section { padding-top: 0; }
+.section-label { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 1.5rem; }
+.section-heading { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); line-height: 1; color: var(--navy); margin-bottom: 2rem; }
+.section-text { font-size: 1.05rem; line-height: 1.8; color: var(--gray); margin-bottom: 1.5rem; }
+.case-img { width: 100%; border-radius: 4px; margin: 2rem 0; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+.case-img-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
+.case-img-grid img { width: 100%; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+.case-embed { width: 100%; border: 1px solid rgba(13,27,42,0.1); border-radius: 8px; margin: 2rem 0; min-height: 500px; }
+.divider { max-width: 900px; margin: 0 auto; padding: 0 3rem; }
+.divider hr { border: none; height: 1px; background: rgba(13,27,42,0.1); }
+.next-project { background: var(--navy); padding: 5rem 3rem; text-align: center; }
+.next-project .section-label { color: var(--red-light); }
+.next-project-name { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--white); text-decoration: none; display: inline-block; transition: color 0.3s ease; }
+.next-project-name:hover { color: var(--red-light); }
+footer { background: var(--red); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-email { color: var(--white); font-size: 0.9rem; font-style: italic; }
+.footer-email a { color: var(--white); text-decoration: none; font-style: normal; font-weight: 500; }
+.footer-email a:hover { text-decoration: underline; }
+.footer-copy { color: #FFFFFF; font-size: 0.85rem; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 768px) { .nav-logo img { height: 56px; } nav { padding: 1rem 1.5rem; } .project-hero { padding: 8rem 1.5rem 3rem; } .details-grid { grid-template-columns: 1fr 1fr; } .case-section { padding: 4rem 1.5rem; } .case-img-grid { grid-template-columns: 1fr; } .next-project { padding: 4rem 1.5rem; } footer { flex-direction: column; gap: 0.75rem; text-align: center; padding: 1.5rem; } }
+
+.glance { max-width: 900px; margin: 0 auto; padding: 3.5rem 3rem 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.glance-item { border-top: 3px solid var(--red); padding-top: 1rem; min-width: 0; }
+.glance-label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-bottom: 0.5rem; }
+.glance-text { font-size: 1rem; line-height: 1.6; color: var(--navy); }
+@media (max-width: 768px) { .glance { grid-template-columns: 1fr; padding: 2.5rem 1.5rem 0; gap: 1.5rem; } }
+
+/* contrast-aa */
+.project-tag, .case-section .section-label, .glance-label, .page-guide-chips a b, .section-nav a.active { color: #C4231A; }
+/* browse-kit 2 */
+.page-guide { max-width: 900px; margin: 0 auto; padding: 2.5rem 3rem 0; }
+.page-guide-meta { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.9rem; }
+.page-guide-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.page-guide-chips a { font-size: 0.82rem; font-weight: 500; color: var(--navy); text-decoration: none; border: 1px solid rgba(13,27,42,0.18); border-radius: 999px; padding: 0.35rem 0.85rem; background: rgba(255,255,255,0.6); transition: all 0.2s ease; }
+.page-guide-chips a:hover { border-color: var(--red); color: var(--red); }
+.page-guide-chips a b { color: var(--red); font-weight: 600; margin-right: 0.35rem; }
+@media (max-width: 768px) { .page-guide { padding: 2rem 1.5rem 0; } }
+.zoom-lb { flex-direction: column; gap: 0.9rem; }
+.zoom-lb img { max-height: 84vh; }
+.zoom-cap { color: rgba(255,255,255,0.85); font-size: 0.9rem; text-align: center; max-width: 90vw; }
+.zoom-cap span { color: var(--red-light); font-weight: 600; letter-spacing: 0.1em; margin-right: 0.6rem; }
+.zoom-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: rgba(13,27,42,0.6); color: #fff; font-size: 1.2rem; cursor: pointer; }
+.zoom-arrow:hover { background: var(--red); border-color: var(--red); }
+.zoom-arrow.p { left: 1rem; } .zoom-arrow.n { right: 1rem; }
+/* browse-kit */
+.read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--red); z-index: 1100; }
+.case-section { scroll-margin-top: 120px; }
+.section-nav { position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%); z-index: 900; display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-end; }
+.section-nav a { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+.section-nav .t { opacity: 0; max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(242,240,237,0.92); padding: 0.15rem 0.45rem; border-radius: 3px; transition: opacity 0.2s ease; }
+.section-nav:hover .t, .section-nav a.active .t, .section-nav a:focus-visible .t { opacity: 1; }
+.section-nav i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--gray); background: var(--cream); flex: 0 0 auto; transition: all 0.2s ease; }
+.section-nav a.active { color: var(--red); }
+.section-nav a.active i { background: var(--red); border-color: var(--red); transform: scale(1.25); }
+@media (max-width: 1360px) { .section-nav { display: none; } }
+img.zoom-on { cursor: zoom-in; }
+.zoom-lb { position: fixed; inset: 0; background: rgba(13,27,42,0.94); display: none; align-items: center; justify-content: center; z-index: 3000; cursor: zoom-out; padding: 1.5rem; }
+.zoom-lb.open { display: flex; }
+.zoom-lb img { max-width: 97vw; max-height: 94vh; object-fit: contain; border-radius: 6px; }
+.project-pager-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.pager-link { text-decoration: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.pager-link.prev { text-align: left; align-items: flex-start; }
+.pager-link.next { text-align: right; align-items: flex-end; }
+.pager-label { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red-light); }
+.pager-name { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.75rem); line-height: 1.05; color: var(--white); transition: color 0.3s ease; }
+.pager-link:hover .pager-name { color: var(--red-light); }
+.pager-all { display: inline-block; margin-top: 2.5rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; }
+.pager-all:hover { color: var(--white); }
+@media (max-width: 640px) { .project-pager-inner { grid-template-columns: 1fr; gap: 2.25rem; } .pager-link.next { text-align: left; align-items: flex-start; } }
+</style>
+</head>
+<body>
+    <nav><a href="index.html" class="nav-logo"><img src="go-logo.png" alt="Govind O'Campo"></a><a href="index.html#portfolio" class="back-link">&#8592; Back to Portfolio</a></nav>
+
+    <section class="project-hero">
+        <div class="project-hero-content">
+            <p class="project-tag">Branding &amp; Web Design</p>
+            <h1 class="project-title">KleanKravingz Website</h1>
+            <p class="project-subtitle">Designing a bold, conversion-driven Shopify storefront for a health-conscious gummy brand.</p>
+        </div>
+    </section>
+
+    <div class="details-bar">
+        <div class="details-grid">
+            <div class="detail-item"><p class="detail-label">Role</p><p class="detail-value">Founder</p></div>
+            <div class="detail-item"><p class="detail-label">Timeline</p><p class="detail-value">July 2025 to Present</p></div>
+            <div class="detail-item"><p class="detail-label">Tools</p><p class="detail-value">Shopify, Figma, Illustrator</p></div>
+            <div class="detail-item"><p class="detail-label">Type</p><p class="detail-value">E-Commerce &amp; Branding</p></div>
+        </div>
+    </div>
+
+    <div class="glance" aria-label="At a glance">
+        <div class="glance-item"><p class="glance-label">Problem</p><p class="glance-text">Health snack brands looked either clinical or like junk food. KleanKravingz needed a store that felt credible and fun.</p></div>
+        <div class="glance-item"><p class="glance-label">What I did</p><p class="glance-text">Designed the Shopify storefront, brand system, mobile-first checkout, and a wholesale channel.</p></div>
+        <div class="glance-item"><p class="glance-label">Outcome</p><p class="glance-text">78% cart-to-checkout retention across 4,000+ sessions, 100% sell-through, and a 7% returning customer rate.</p></div>
+    </div>
+
+    <div class="case-section">
+        <img src="kk-hero-screenshot.png" alt="KleanKravingz Website" class="case-img reveal">
+    </div>
+
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">01</p>
+        <h2 class="section-heading">The Problem</h2>
+        <p class="section-text">The health-conscious snack market is saturated with brands that look clinical and boring. Consumers, especially younger demographics, wanted clean-ingredient products that still felt fun, bold, and craveable. KleanKravingz needed a digital storefront that communicated both nutritional credibility and playful brand energy, a balance most competitors failed to achieve.</p>
+        <p class="section-text">As Founder, I identified that existing gummy brands either leaned too heavily into wellness aesthetics (sterile whites, sans-serif minimalism) or junk food vibes (loud, chaotic packaging). There was a clear gap for a brand that felt premium yet approachable.</p>
+        <iframe src="kk-brand-colors.html" class="case-embed reveal" title="KleanKravingz Brand Colors"></iframe>
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">02</p>
+        <h2 class="section-heading">Research &amp; Discovery</h2>
+        <p class="section-text">I conducted competitive analysis across direct-to-consumer gummy brands, examining how top performers structured their Shopify stores. Key findings: product photography on dark backgrounds dramatically increased perceived premium value, trust badges and health certifications (like Yuka scores) were conversion drivers, and most competitors lacked a wholesale channel entirely.</p>
+        <p class="section-text">User research with our target demographic (health-conscious millennials and Gen Z) revealed that they wanted nutritional transparency front and center, social proof through reviews, and a seamless mobile shopping experience.</p>
+        <iframe src="kk-sitemap.html" class="case-embed reveal" title="KleanKravingz Sitemap"></iframe>
+        <iframe src="kk-user-journey.html" class="case-embed reveal" title="KleanKravingz User Journey" style="min-height:650px;"></iframe>
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">03</p>
+        <h2 class="section-heading">The Solution</h2>
+        <p class="section-text"><strong>Color Scheme &amp; Visual Identity:</strong> I built the brand around a vibrant Hot Pink (#FF69B4) and Cream (#FFF8E7) palette, creating immediate shelf differentiation. The loading screen uses the pink logo on a dark background to set the brand tone from the very first interaction.</p>
+        <img src="kk-loading-screenshot.png" alt="KleanKravingz Loading Screen" class="case-img">
+        <p class="section-text"><strong>Navigation &amp; Product Display:</strong> The site uses a streamlined three-section nav, Shop KLEAN, About (brand story, FAQs, contact), and a dedicated Wholesale page. Featured products display in a grid with star ratings, pricing, and &ldquo;Choose Options&rdquo; CTAs visible without scrolling.</p>
+        <img src="kk-products-screenshot.png" alt="KleanKravingz Product Grid" class="case-img">
+        <p class="section-text"><strong>Wholesale Feature:</strong> I designed and implemented a dedicated wholesale catalog page with per-unit pricing, MOQ indicators, live order totals, and a sticky checkout bar. This B2B channel offers ~33% off retail at $4.00/unit with an $80 minimum order and free shipping at $120, a feature most DTC competitors don't offer.</p>
+        <img src="kk-wholesale-screenshot.png" alt="KleanKravingz Wholesale Catalog" class="case-img">
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">04</p>
+        <h2 class="section-heading">Results &amp; Impact</h2>
+        <p class="section-text">In its first year, the store sold through 100% of our core product lines.</p>
+        <p class="section-text">The mobile-first checkout held a 78% cart-to-checkout retention rate across 4,000+ sessions, with 55% of traffic on mobile. QR codes on our packaging and shipping boxes route customers straight to the site. On social, Instagram drove 800+ sessions, and the store reached a 7% returning customer rate.</p>
+        <p class="section-text">The Shopify store launched with four gummy SKUs (Pink Lemonade, Royal Berry, Strawberry Tart, and Lemonade) plus a Mixed Berry Lemonade variety pack. All products currently hold 5.0 star ratings from verified customers.</p>
+        <p class="section-text">The wholesale page has opened conversations with retail partners, expanding distribution beyond direct-to-consumer. The international currency selector supports 28 countries, positioning KleanKravingz for global reach from day one. The site accepts Apple Pay, Google Pay, Shop Pay, PayPal, Venmo and all major cards to minimize checkout friction.</p>
+        <img src="kk-hero-screenshot.png" alt="KleanKravingz Live Homepage" class="case-img">
+    </div>
+
+    <div class="next-project project-pager">
+        <div class="project-pager-inner">
+            <a href="ai-process.html" class="pager-link prev"><span class="pager-label">&#8592; Previous project</span><span class="pager-name">AI-Assisted Wholesale Build</span></a>
+            <a href="kk-bags.html" class="pager-link next"><span class="pager-label">Next project &#8594;</span><span class="pager-name">KleanKravingz Bags</span></a>
+        </div>
+        <a href="index.html#portfolio" class="pager-all">All projects</a>
+    </div>
+
+    <footer>
+        <p class="footer-email">Email me: <a href="mailto:govdata0@gmail.com">govdata0@gmail.com</a></p>
+        <p class="footer-copy">&copy; 2026 by Govind O'Campo</p>
+    </footer>
+
+    <script>
+        var observer = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+    </script>
+    <script>
+    (function () {
+        var bar = document.createElement('div'); bar.className = 'read-progress'; document.body.appendChild(bar);
+        var heads = Array.prototype.slice.call(document.querySelectorAll('.case-section h2.section-heading'));
+        var nav = document.createElement('div'); nav.className = 'section-nav'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Sections on this page');
+        var links = heads.map(function (h, i) {
+            var sec = h.closest('.case-section'); sec.id = sec.id || 'section-' + (i + 1);
+            var a = document.createElement('a'); a.href = '#' + sec.id;
+            var t = document.createElement('span'); t.className = 't'; t.textContent = h.textContent;
+            a.appendChild(t); a.appendChild(document.createElement('i')); nav.appendChild(a);
+            a.addEventListener('click', function (e) { e.preventDefault(); sec.scrollIntoView({ behavior: 'smooth' }); });
+            return { a: a, sec: sec };
+        });
+        if (links.length > 1) document.body.appendChild(nav);
+        function update() {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%';
+            var current = -1;
+            links.forEach(function (l, i) { if (l.sec.getBoundingClientRect().top < window.innerHeight * 0.45) current = i; });
+            links.forEach(function (l, i) { l.a.classList.toggle('active', i === current); });
+        }
+        window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+        var lb = document.createElement('div'); lb.className = 'zoom-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Image viewer');
+        var big = document.createElement('img'); big.alt = 'Expanded view'; var cap = document.createElement('p'); cap.className = 'zoom-cap';
+        var bp = document.createElement('button'); bp.className = 'zoom-arrow p'; bp.setAttribute('aria-label', 'Previous image'); bp.innerHTML = '&#8592;';
+        var bn = document.createElement('button'); bn.className = 'zoom-arrow n'; bn.setAttribute('aria-label', 'Next image'); bn.innerHTML = '&#8594;';
+        lb.appendChild(big); lb.appendChild(cap); lb.appendChild(bp); lb.appendChild(bn); document.body.appendChild(lb);
+        var shots = [], at = 0;
+        function show(i) {
+            at = (i + shots.length) % shots.length; var im = shots[at]; big.src = im.src; big.alt = im.alt;
+            cap.textContent = ''; var s = document.createElement('span'); s.textContent = (at + 1) + ' / ' + shots.length; cap.appendChild(s); cap.appendChild(document.createTextNode(im.alt));
+            bp.style.display = bn.style.display = shots.length > 1 ? '' : 'none'; lb.classList.add('open');
+        }
+        function close() { lb.classList.remove('open'); big.src = ''; }
+        lb.addEventListener('click', close);
+        bp.addEventListener('click', function (e) { e.stopPropagation(); show(at - 1); });
+        bn.addEventListener('click', function (e) { e.stopPropagation(); show(at + 1); });
+        document.addEventListener('keydown', function (e) {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1);
+        });
+        document.querySelectorAll('.case-section img, .phone-row img, .case-img-grid img').forEach(function (im) {
+            if (im.classList.contains('zoomable') || im.closest('a')) return;
+            im.classList.add('zoom-on'); var i = shots.push(im) - 1;
+            im.addEventListener('click', function () { show(i); });
+        });
+        var guide = document.createElement('div'); guide.className = 'page-guide';
+        var words = 0; document.querySelectorAll('.case-section').forEach(function (s) { words += s.textContent.trim().split(/\s+/).length; });
+        var mins = Math.max(1, Math.round(words / 200)), pics = document.querySelectorAll('img.zoom-on, img.zoomable').length;
+        var meta = document.createElement('p'); meta.className = 'page-guide-meta';
+        meta.textContent = 'Project 4 of 6 \u00b7 ' + mins + ' min read' + (pics ? ' \u00b7 ' + pics + (pics === 1 ? ' image' : ' images') + ', click to enlarge' : '');
+        guide.appendChild(meta);
+        var chips = document.createElement('div'); chips.className = 'page-guide-chips'; chips.setAttribute('role', 'navigation'); chips.setAttribute('aria-label', 'Jump to a section');
+        links.forEach(function (l, i) {
+            var a = document.createElement('a'); a.href = '#' + l.sec.id; var b = document.createElement('b'); b.textContent = '0' + (i + 1);
+            a.appendChild(b); a.appendChild(document.createTextNode(l.sec.querySelector('h2.section-heading').textContent));
+            a.addEventListener('click', function (e) { e.preventDefault(); l.sec.scrollIntoView({ behavior: 'smooth' }); });
+            chips.appendChild(a);
+        });
+        if (links.length > 1) guide.appendChild(chips);
+        var anchor = document.querySelector('.glance') || document.querySelector('.details-bar');
+        if (anchor) anchor.insertAdjacentElement('afterend', guide);
+    })();
+    </script>
+</body>
+</html>

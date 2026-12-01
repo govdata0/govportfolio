@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://govportfolio.netlify.app/sitemap.xml
