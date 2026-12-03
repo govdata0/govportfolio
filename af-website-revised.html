@@ -1,0 +1,614 @@
+<title>Autoimmune Fund Site Revision</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Revised website mockup for The Autoimmune Fund, brought in line with the October 2026 Color Guide and the Standard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+/* VOICE  work: an investor-facing fund site, calm and credible
+   IDEA   the original mockup's story (the wait, patient voices, the stack), rebuilt on the Fund's own rules
+   PICTURE the scroll-driven "wait" band, and the seven-layer stack that now indexes the patient quotes
+   COLOUR white ground, Forest ink, Teal actions, Pale mint fields, Bright rung as the one flag (the strike-throughs)
+   TYPE   Albert Sans for display, IBM Plex Sans for text and figures
+   LAYOUT laptop: hero copy left, founder video and figures right; phone: copy, video, figures stacked */
+:root{color-scheme:light;
+  --white:#ffffff;--forest:#213e3b;--teal:#007d68;--ink2:#426259;--mint:#c6e1da;--sage:#90cdb8;
+  --terra:#ad4e35;--bright:#f57b43;--lgreen:#3fbf8e;--gold:#c7a14e;--magenta:#bc4277;
+  --display:"Albert Sans",system-ui,sans-serif;--text:"IBM Plex Sans",system-ui,sans-serif;
+  --gut:max(5vw,16px,env(safe-area-inset-left,0px));--gutr:max(5vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--forest);font:17px/1.6 var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.08}
+p{margin:0}
+a{color:var(--teal);font-weight:600;text-underline-offset:.22em}
+a:hover{color:var(--forest)}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.skip{position:absolute;left:12px;top:-100px;background:var(--white);padding:10px 14px;z-index:10}
+.skip:focus{top:10px}
+main:focus{outline:none}
+.field .face{background:var(--white)}
+.notes li.empty-state::before{display:none}
+.eyebrow{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;text-decoration:none;font-weight:600;border:0}
+.btn-primary{background:var(--teal);color:var(--white)}
+.btn-primary:hover{background:var(--forest);color:var(--white)}
+.btn-line{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--forest)}
+.btn-line:hover{background:var(--forest);color:var(--white)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.src{display:block;font-size:13px;color:var(--ink2)}
+
+/* Header */
+.mast{border-bottom:1px solid var(--mint);background:var(--white)}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:18px}
+.brand{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.03em;color:var(--forest);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:15px}
+nav a{color:var(--forest);text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav a[aria-current="page"]{border-bottom-color:var(--teal)}
+nav .btn{min-height:42px;padding:0 18px;border-bottom:0;color:var(--white);font-weight:600}
+
+/* Sections */
+.section{padding-block:clamp(48px,6vw,80px)}
+.section h2{font-size:clamp(32px,4vw,46px);max-width:24ch;margin:10px 0 14px}
+.lede{font-size:19px;line-height:1.5;max-width:52ch;color:var(--forest)}
+.field{background:var(--mint)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center;padding-block:48px 64px}
+.hero-copy{display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:clamp(44px,6vw,76px);line-height:1;max-width:12ch}
+.hero-copy>p{font-size:20px;max-width:40ch}
+.stage{background:var(--mint);border-radius:24px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 24px;text-align:center}
+.stage-ph{font-size:14px;color:var(--ink2)}
+.play{display:inline-flex;align-items:center;gap:14px;background:var(--white);border:0;border-radius:999px;padding:10px 24px 10px 10px;box-shadow:0 8px 24px rgba(33,62,59,.14);text-align:left}
+.play-icon{width:52px;height:52px;border-radius:50%;background:var(--teal);color:var(--white);display:grid;place-items:center;flex-shrink:0}
+.play-text{display:flex;flex-direction:column;line-height:1.3}
+.play-text strong{font-family:var(--display);font-size:17px}
+.play-text span{font-size:14px;color:var(--ink2)}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:14px 0 0}
+.figures>div{border:1px solid var(--mint);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.figures dt{font-weight:700;font-size:40px;line-height:1;white-space:nowrap}
+.figures dd{margin:0;font-size:15px;line-height:1.4;display:flex;gap:10px;align-items:flex-start}
+
+/* The wait: the one dark moment */
+.wait{background:var(--forest);color:var(--white);height:200vh}
+.wait.still{height:auto;padding-block:80px}
+.wait-sticky{position:sticky;top:0;min-height:100vh;display:flex;align-items:center}
+.wait.still .wait-sticky{position:static;min-height:0}
+.wait-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px 48px;align-items:center;width:100%;padding-block:40px}
+.wait .eyebrow{color:var(--sage)}
+.counters{display:flex;gap:40px;margin:14px 0 22px}
+.counters b{display:block;font-weight:700;font-size:clamp(56px,8vw,100px);line-height:1;font-variant-numeric:tabular-nums}
+.counters span{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.wait blockquote{margin:0 0 10px;font-style:italic;font-weight:500;font-size:21px;line-height:1.4;max-width:36ch}
+.wait .src{color:var(--mint)}
+.wait-label{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+.wait-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.wait-list li{position:relative;width:max-content;max-width:100%;font-family:var(--display);font-weight:700;font-size:clamp(26px,3.4vw,42px);line-height:1.18;transition:color .4s ease}
+.wait-list li::after{content:"";position:absolute;left:-4px;top:55%;height:5px;width:0;background:var(--bright);transition:width .45s ease}
+.wait-list li.struck{color:var(--sage)}
+.wait-list li.struck::after{width:calc(100% + 8px)}
+.found{margin-top:24px;font-size:18px;color:var(--mint)}
+.found strong{display:block;font-family:var(--display);font-size:clamp(38px,5vw,62px);line-height:1.05;color:var(--white)}
+.bridge{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;border-top:1px solid rgba(198,225,218,.35);padding-top:22px}
+.bridge p{max-width:56ch;font-size:18px;color:var(--white)}
+.bridge .turn{font-family:var(--display);font-weight:700;font-size:23px}
+.bridge a{color:var(--sage)}
+
+/* Patient voices, indexed by the stack */
+.stackbar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:28px 0 10px}
+.stackbar button{border:0;border-radius:10px;background:var(--white);padding:12px 10px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:88px;box-shadow:inset 0 0 0 1.5px transparent}
+.stackbar button b{font-family:var(--display);font-size:22px;line-height:1;color:var(--teal)}
+.stackbar button span{font-size:13px;font-weight:600;line-height:1.25}
+.stackbar button small{font-size:12px;color:var(--ink2);margin-top:auto}
+.stackbar button.empty b{color:var(--ink2)}
+.stackbar button.empty{background:transparent;box-shadow:inset 0 0 0 1.5px var(--white)}
+.stackbar button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--forest)}
+.filter-note{font-size:14px;color:var(--ink2);min-height:22px}
+.filter-note button{border:0;background:none;padding:0;font-weight:600;color:var(--teal);text-decoration:underline;text-underline-offset:.22em}
+.notes{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:28px 26px}
+.notes li{background:var(--white);color:var(--forest);border-radius:6px;padding:30px 22px 18px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;transform:rotate(var(--t));box-shadow:0 6px 18px rgba(33,62,59,.10);transition:transform .25s ease}
+.notes li::before{content:"";position:absolute;top:-9px;left:50%;width:80px;height:18px;transform:translateX(-50%) rotate(-2deg);background:var(--sage);opacity:.7;border-radius:2px}
+.notes li:hover{transform:rotate(0) scale(1.02)}
+.notes blockquote{margin:0;font-style:italic;font-weight:500;font-size:18px;line-height:1.42}
+.note-foot{display:flex;flex-direction:column;gap:10px}
+.note-foot span{font-size:13px;color:var(--ink2)}
+.layer{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--mint);color:var(--forest);font-size:13px;font-weight:700}
+.layer b{width:22px;height:22px;border-radius:50%;background:var(--teal);color:var(--white);display:grid;place-items:center;font-size:12px}
+.empty-state{grid-column:1/-1;background:var(--white);border-radius:12px;padding:28px;max-width:60ch}
+.empty-state h3{font-size:22px;margin-bottom:8px}
+.voices-end{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
+.voices-end p{font-size:14px;color:var(--ink2);max-width:70ch}
+
+/* Everyone wins */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.tile{border:1px solid var(--mint);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.tile .eyebrow{color:var(--forest)}
+.tile p{font-family:var(--display);font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:700}
+
+/* Why now */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.card{border:1px solid var(--mint);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:23px}
+.card p{font-size:16px}
+.ai{margin-top:16px;border:1px solid var(--mint);border-radius:20px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.ai p{flex:999 1 420px;font-family:var(--display);font-size:25px;line-height:1.22;letter-spacing:-.02em;font-weight:700}
+
+/* Team band on home */
+.team-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 56px;align-items:center}
+.faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.faces li{display:flex;flex-direction:column;gap:8px}
+.face{width:72px;height:72px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:22px}
+.faces strong{font-size:16px;line-height:1.3}
+.faces span{font-size:14px;color:var(--ink2);line-height:1.35}
+
+/* Research */
+.reports{display:flex;flex-direction:column;margin-top:18px}
+.report{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 40px;border-top:1px solid var(--mint);padding:26px 0}
+.report:last-child{border-bottom:1px solid var(--mint)}
+.report h3{font-size:25px;line-height:1.16;margin-top:8px}
+.report-body{display:flex;flex-direction:column;gap:10px}
+
+/* Close */
+.close{border-top:1px solid var(--mint)}
+.close .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:36px;padding-block:72px}
+.avatar{width:140px;height:140px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink2);flex-shrink:0;text-align:center;padding:12px}
+.close-copy{flex:999 1 460px;display:flex;flex-direction:column;gap:14px}
+.close-patient{border-left:3px solid var(--terra);padding-left:18px}
+.close-patient blockquote{margin:0 0 6px;font-style:italic;font-weight:500;font-size:19px;line-height:1.4}
+.close-copy>p{font-family:var(--display);font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-.025em;font-weight:700}
+.close-copy em{font-style:normal;color:var(--teal)}
+
+/* Inner pages */
+.page{padding-block:40px 80px;min-height:60vh}
+.page h1{font-size:clamp(38px,5vw,58px);line-height:1.05;max-width:20ch;margin:12px 0 18px}
+.page h2{font-size:30px;margin:48px 0 16px}
+.back{display:inline-block;margin-bottom:12px}
+.journey,.stack{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 28px}
+.journey li{border-top:3px solid var(--teal);padding-top:14px;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2;display:flex;flex-direction:column;gap:8px}
+.journey li b,.stack li b{color:var(--teal);font-family:var(--text)}
+.stack li{border-top:1px solid var(--mint);padding:14px 0;display:flex;gap:14px;font-weight:600}
+.stack small{display:block;font-weight:400;color:var(--ink2)}
+details{border-top:1px solid var(--mint);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--mint)}
+summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:20px}
+details p{margin-top:10px;max-width:64ch}
+.letter{max-width:760px}
+.letter p{margin:0 0 20px;font-size:19px;line-height:1.65}
+.sign{display:flex;align-items:center;gap:16px}
+.sign .avatar{width:64px;height:64px;font-size:11px}
+.founder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px;align-items:start}
+.portrait{background:var(--mint);border-radius:20px;min-height:360px;display:grid;place-items:center;color:var(--ink2);font-size:15px}
+.vantage{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px}
+.vantage li{border-top:3px solid var(--teal);padding-top:14px}
+.vantage h3{font-size:21px;margin-bottom:6px}
+.vantage p{font-size:15px;line-height:1.5}
+.fellows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.fellow{border:1px solid var(--mint);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.fellow .face{margin-bottom:8px}
+.fellow h3{font-size:21px}
+.fellow .role{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.fellow p{font-size:15px;line-height:1.45}
+.fellow .school{color:var(--ink2)}
+.fellow.add{border-style:dashed;border-width:1.5px;justify-content:center}
+.fellow.add .face{background:var(--white);border:1.5px dashed var(--ink2);color:var(--ink2)}
+.judy{list-style:none;padding:0;margin:0}
+.judy li{display:grid;grid-template-columns:48px 1fr;gap:18px;border-top:1px solid var(--mint);padding:24px 0}
+.judy li b{font-size:32px;line-height:1}
+.judy h3{font-size:24px;margin:6px 0 8px}
+.judy blockquote{margin:12px 0 0;font-style:italic;font-weight:500;font-size:20px;line-height:1.35}
+.judy-close{margin-top:36px;background:var(--mint);border-radius:20px;padding:32px}
+.judy-close h2{margin:0 0 10px}
+.note{font-size:14px;color:var(--ink2);margin-top:14px}
+
+footer{border-top:1px solid var(--mint)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding-block:28px 36px}
+footer strong{font-family:var(--display);font-size:22px;letter-spacing:-.03em}
+footer small{flex-basis:100%;font-size:13px;color:var(--ink2)}
+
+#video-dialog{width:min(920px,92vw);border:0;border-radius:20px;padding:24px;background:var(--white);color:var(--forest)}
+#video-dialog::backdrop{background:rgba(33,62,59,.72)}
+.vd-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.vd-head h2{font-size:22px}
+.vd-close{width:44px;height:44px;border-radius:50%;border:0;background:var(--mint);display:grid;place-items:center}
+.vd-frame{aspect-ratio:16/9;border-radius:12px;background:var(--forest);color:var(--mint);display:grid;place-items:center;text-align:center;padding:24px}
+.vd-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:12px;font-size:15px;color:var(--ink2)}
+
+@media (max-width:900px){.stackbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:600px){
+  body{font-size:16px}
+  .stackbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .counters{gap:28px}
+  .tile p{font-size:24px}
+  .ai p{font-size:21px}
+  .stage{min-height:260px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .notes li,.notes li:hover{transform:none;transition:none}
+  .wait-list li::after{transition:none}
+}
+</style>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#home">The Autoimmune Fund</a>
+    <nav aria-label="Main navigation">
+      <a href="#thesis" data-nav="thesis">Thesis</a>
+      <a href="#research" data-nav="research">Research</a>
+      <a href="#team" data-nav="team">Team</a>
+      <a class="btn btn-primary" href="#briefing">Request a briefing</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <strong>Building a legacy of improved care</strong>
+    <a class="btn btn-primary" href="#briefing">Request a briefing</a>
+    <small>Prototype for review, December 2026. Photos, video and some sources are still to come; the briefing form does not submit.</small>
+  </div>
+</footer>
+
+<dialog id="video-dialog" aria-labelledby="vd-title">
+  <div class="vd-head">
+    <h2 id="vd-title">Why I started The Autoimmune Fund</h2>
+    <button type="button" class="vd-close" aria-label="Close video"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="vd-frame">Founder video, about 75 seconds, with captions</div>
+  <div class="vd-foot">
+    <span>Bonnie Feldman, DDS, MBA · Founder and Managing Partner</span>
+    <a href="#founders-letter" class="vd-link">Prefer to read? Read Bonnie’s letter</a>
+  </div>
+</dialog>
+
+<script>
+{
+const layers = [
+  ["Prediction","Before symptoms"],["Diagnostics","Detecting early"],["Therapeutics","Treating with medicines"],
+  ["Therapeutic Device","Treating with devices"],["Care Access","Reaching care and support"],
+  ["Surveillance","Monitoring flares"],["Remission Maintenance","Staying well"]
+];
+const wishes = [
+  {q:"I wish the world would see the similarities between autoimmune patients and conditions. We have more in common than most realize.",by:"Survey respondent, 2015",n:1,t:-1.5},
+  {q:"I wish for seeing autoimmunity as a possibility and making it a standard test rather than one a patient has to BEG for.",by:"Survey respondent, 2015",n:2,t:1.5},
+  {q:"Health does not equal normal. Abnormal does not equal sick.",by:"Stanford Medicine X workshop, 2015",n:2,t:-1},
+  {q:"I wish to eradicate autoimmune diseases entirely.",by:"Survey respondent, 2015",n:3,t:1},
+  {q:"I wish for a team of doctors working together to determine diagnosis and the best outcome, and to really listen to the patient.",by:"Survey respondent, 2015",n:5,t:-1.5},
+  {q:"I wish: treat the body as a whole, not as a series of numbers on a lab report.",by:"Survey respondent, 2015",n:5,t:1.5},
+  {q:"I wish the main thing: get the providers to believe each other.",by:"Survey respondent, 2015",n:5,t:-1},
+  {q:"…I want a rheumatologist that understands Ankylosing Spondylitis. I would answer 100 questions if needed.",by:"Rheumission patient interview, 2023",n:6,t:1},
+  {q:"I started with the medication route, then added a lifestyle route.",by:"Rheumission patient interview, 2023",n:7,t:-1.5}
+];
+const team = [
+  {name:"Kaden Hoffman",role:"Fellow",school:"MS, Bioengineering, UCLA",focus:"Clinical trial design and tissue engineering"},
+  {name:"Rachel Rothstein",role:"Fellow",school:"MBA candidate, NYU Stern · MPH, NYU",focus:"Public health and clinical research"},
+  {name:"Govind O’Campo",role:"Design",school:"BS, Cognitive Science, UCLA",focus:"The Fund’s visual system and icons"}
+];
+const reports = [
+  {id:"womens-health",date:"January 2027",title:"Autoimmune Disease: The Untapped Investment Opportunity in Women’s Health",text:"Where women’s health investors may be overlooking autoimmune care.",topics:["Autoimmune disease across women’s lives","Gaps in diagnosis and ongoing care","Where investors can look for opportunities"]},
+  {id:"autoimmune-decade",date:"March 2027",title:"The Autoimmune Decade: Investing Across the Immune Economy",text:"A map of investment opportunities across the seven layers of the Immune Stack.",topics:["The seven-layer Immune Stack","The science shaping the next decade","How the fund evaluates opportunities"]}
+];
+const judy = [
+  ["1","Onset","Tired, hopeful","Her primary care doctor has no answers and refers her to an ob/gyn, then an orthopedist, then a physical therapist. The referral chain begins.","I’m so tired. Hopefully these two specialists will know what to do."],
+  ["2","The runaround","Worsening, waiting","Months pass. A new foot problem joins the hip and GI pain. Judy has to persuade her doctor to act, and a GI doctor orders blood tests.","It’s been MONTHS. Nothing is working! I finally persuaded my doc to do something more."],
+  ["3","A partial diagnosis","Lost, alone, frustrated","The GI symptoms are confirmed as inflammatory bowel disease. Her hip is still undiagnosed, and none of the treatment options feel right to her.","But what about my hip? Foot?!"],
+  ["4","The specialist maze","Exhausted","For her hip alone, Judy sees two physical therapists, an orthopedist, a podiatrist, a yoga therapist and a walking therapist. All are stumped.","Every single one is stumped... this quest is hopeless."],
+  ["5","Finding others","Hopeful, curious","Judy finds patient communities online, where members share what they are learning and the clinical trials open to them. She starts tracking her symptoms.","I found TONS of info and support on patient communities."],
+  ["6","Taking charge","Empowered","She finally has a name for it: autoimmune disease. Her treatment is still a work in progress, but she is no longer navigating alone.","It would’ve helped me bypass the merry-go-round of doctors and treatments."]
+];
+const mark = {
+  circle:'<svg width="34" height="34" viewBox="0 0 36 36" role="img" aria-label="Immune Precision marker"><circle cx="18" cy="18" r="16" fill="#3fbf8e" stroke="#213e3b" stroke-width="1.5"/></svg>',
+  square:'<svg width="34" height="34" viewBox="0 0 36 36" role="img" aria-label="Accelerated Aging marker"><rect x="3" y="3" width="30" height="30" rx="3" fill="#c7a14e" stroke="#213e3b" stroke-width="1.5"/></svg>',
+  triangle:'<svg width="34" height="34" viewBox="0 0 36 36" role="img" aria-label="Female Biology marker"><path d="M18 3 L33 31 L3 31 Z" fill="#bc4277" stroke="#213e3b" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  tri:'<svg width="20" height="20" viewBox="0 0 22 22" role="img" aria-label="Female Biology marker" style="flex-shrink:0;margin-top:2px"><path d="M11 2 L20 19 L2 19 Z" fill="#bc4277" stroke="#213e3b" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  bolt:'<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#007d68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>'
+};
+const initials = n => n.split(" ").map(w => w[0]).join("").slice(0,2);
+const count = n => wishes.filter(w => w.n === n).length;
+
+function reportList(){
+  return '<div class="reports">' + reports.map(r => `
+    <article class="report">
+      <div><span class="eyebrow">${r.date} · Report</span><h3>${r.title}</h3></div>
+      <div class="report-body"><p>${r.text}</p><a href="#${r.id}">Preview the report</a></div>
+    </article>`).join("") + '</div>';
+}
+function notesHTML(filter){
+  const list = filter ? wishes.filter(w => w.n === filter) : wishes;
+  if (!list.length) return `<li class="empty-state" style="transform:none"><h3>No patient quote for ${layers[filter-1][0]} yet</h3><p>This layer covers ${layers[filter-1][1].toLowerCase()}. No quote has been matched to it yet. It stays on the stack so all seven layers are shown.</p></li>`;
+  return list.map(w => `<li style="--t:${w.t}deg"><blockquote>“${w.q}”</blockquote><div class="note-foot"><span>${w.by}</span><span class="layer"><b>${w.n}</b>${layers[w.n-1][0]}</span></div></li>`).join("");
+}
+
+function home(){
+  return `
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <span class="eyebrow">So patients get answers sooner</span>
+      <h1>Investing across autoimmune care</h1>
+      <p>We invest in companies developing new medicines and improving how autoimmune disease is diagnosed, monitored and managed.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="#thesis">See the thesis</a>
+        <a class="btn btn-line" href="#founders-letter">Read Bonnie’s letter</a>
+      </div>
+    </div>
+    <div>
+      <div class="stage">
+        <span class="stage-ph">Still frame from Bonnie’s video</span>
+        <button type="button" class="play" id="play-video" aria-haspopup="dialog">
+          <span class="play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          <span class="play-text"><strong>Why I started The Autoimmune Fund</strong><span>Watch Bonnie · 75 sec</span></span>
+        </button>
+      </div>
+      <dl class="figures">
+        <div><dt>24–50M</dt><dd>Americans living with autoimmune disease</dd><span class="src">Source: Autoimmune Association</span></div>
+        <div><dt>80%</dt><dd>${mark.tri}<span>of autoimmune patients are women, depending on the disease</span></dd><span class="src">Source: to confirm in the numbers register</span></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wait" aria-label="The wait">
+    <div class="wait-sticky">
+      <div class="wrap wait-inner">
+        <div>
+          <span class="eyebrow">The wait</span>
+          <div class="counters"><div><b>7</b><span>years</span></div><div><b>13+</b><span>doctors</span></div></div>
+          <blockquote>“It took 7 years and more than 13 doctors to get them to even TEST for my autoimmunity.”</blockquote>
+          <span class="src">A patient · Lonely Voices survey, Stanford Medicine X, 2015</span>
+        </div>
+        <div>
+          <p class="wait-label">What they diagnosed instead</p>
+          <ul class="wait-list">${["depression","chronic sinusitis","back problems","possible tumors","lazy"].map(d => `<li>${d}<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, a misdiagnosis</span></li>`).join("")}</ul>
+          <p class="found">What no one tested for <strong>autoimmunity</strong></p>
+        </div>
+        <div class="bridge">
+          <p>This patient is not an exception. Across eight autoimmune diseases, the search for a diagnosis takes <b>4 months to 6.7 years</b>.<span class="src">Source: to confirm in the numbers register</span></p>
+          <p class="turn">This is the wait we invest to shorten. <a href="#thesis">See the thesis</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="field section" aria-label="What patients need">
+    <div class="wrap">
+      <span class="eyebrow">Patient voices</span>
+      <h2>What patients need</h2>
+      <p class="lede">Each wish points to a layer of the Immune Stack, where we invest. Pick a layer to see its voices.</p>
+      <div class="stackbar" role="group" aria-label="Filter quotes by Immune Stack layer">
+        ${layers.map((l,i) => { const c = count(i+1); return `<button type="button" data-layer="${i+1}" aria-pressed="false" class="${c ? "" : "empty"}"><b>${i+1}</b><span>${l[0]}</span><small>${c ? c + (c === 1 ? " voice" : " voices") : "Quote needed"}</small></button>`; }).join("")}
+      </div>
+      <p class="filter-note" id="filter-note" aria-live="polite">Showing all ${wishes.length} voices.</p>
+      <ul class="notes" id="notes">${notesHTML(0)}</ul>
+      <div class="voices-end">
+        <p>From the Lonely Voices patient survey and workshop at Stanford Medicine X, 2015, and Rheumission patient interviews, 2023.</p>
+        <a href="#judy">Follow one patient’s journey: Judy, 22</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-label="Why it matters">
+    <span class="eyebrow">Why it matters</span>
+    <h2>Everyone at the table wins</h2>
+    <p class="lede">When autoimmune disease is predicted, caught early and treated right the first time.</p>
+    <div class="tiles">
+      <div class="tile"><span class="eyebrow">Patients</span><p>Stay well longer.</p></div>
+      <div class="tile"><span class="eyebrow">Payers</span><p>Stop paying for treatments that fail.</p></div>
+      <div class="tile"><span class="eyebrow">Investors</span><p>Fund what works first.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-label="Why now" style="padding-top:0">
+    <span class="eyebrow">Why now</span>
+    <h2>New science is making earlier, more personal care possible</h2>
+    <div class="cards">
+      <div class="card">${mark.circle}<h3>Immune Precision</h3><p>Treatment is moving from suppressing the whole immune system to targeting it, and in some cases resetting it.</p></div>
+      <div class="card">${mark.square}<h3>Accelerated Aging</h3><p>Research is showing how the biology of aging drives autoimmune disease.</p></div>
+      <div class="card">${mark.triangle}<h3>Female Biology</h3><p>Sex differences in the immune system are showing why most patients are women.</p></div>
+    </div>
+    <div class="ai">${mark.bolt}<p>AI is speeding it up, spotting patterns in a patient’s data that no single doctor could see.</p></div>
+  </section>
+
+  <section class="field section" aria-label="Who does the work">
+    <div class="wrap team-band">
+      <div>
+        <span class="eyebrow">Who does the work</span>
+        <h2>A founder and a bench of fellows</h2>
+        <p class="lede">Scientists, clinicians and analysts in training work beside Bonnie on every report and every company we review.</p>
+        <div class="row" style="margin-top:20px"><a class="btn btn-line" href="#team">Meet the team</a></div>
+      </div>
+      <ul class="faces">
+        <li><span class="face" aria-hidden="true">BF</span><strong>Bonnie Feldman</strong><span>Founder and Managing Partner</span></li>
+        ${team.map(p => `<li><span class="face" aria-hidden="true">${initials(p.name)}</span><strong>${p.name}</strong><span>${p.focus}</span></li>`).join("")}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-label="Upcoming research">
+    <span class="eyebrow">Research</span>
+    <h2>Upcoming research</h2>
+    ${reportList()}
+  </section>
+
+  <section class="close" aria-label="From the founder">
+    <div class="wrap">
+      <div class="avatar">Photo of Bonnie</div>
+      <div class="close-copy">
+        <span class="eyebrow">Why we do this</span>
+        <div class="close-patient"><blockquote>“I just want to walk my 8 and 12 year old at senior night, or hold my grandchildren.”</blockquote><span class="src">A patient · Lonely Voices survey, 2015</span></div>
+        <p>“I’m building it for patients like me and for <em>my 12 grandchildren.</em>”</p>
+        <span class="src">Bonnie Feldman, DDS, MBA · Founder and Managing Partner</span>
+        <div class="row"><a class="btn btn-primary" href="#founders-letter">Read Bonnie’s letter</a><a href="#briefing">Request a briefing</a></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function pages(route){
+  const report = reports.find(r => r.id === route);
+  if (route === "founders-letter") return `
+    <article class="wrap page letter">
+      <a class="back" href="#team">Team</a>
+      <div class="eyebrow">Bonnie’s letter</div>
+      <h1>Why I started The Autoimmune Fund</h1>
+      <p>For years I went from internal medicine to orthopedics to rheumatology to endocrinology. Every specialist was careful. None saw the whole patient. I trained as a dentist and spent 14 years as a Wall Street healthcare analyst. None of it shortened the wait.</p>
+      <p>I wasn’t the exception. In 2015, I became an advocate for patients and began educating investors about autoimmune disease. I’ve had hundreds of conversations since, on every side of the table. Patients live the wait. Payers pay for it. Founders try to shorten it. Almost no one sees the whole of it.</p>
+      <p>The need is vast. Autoimmune and immune-mediated diseases affect more than 50 million Americans, and about 80% of autoimmune patients are women. Advances in Immune Precision, Accelerated Aging and Female Biology are making earlier, more personal care possible.</p>
+      <p>The capital hasn’t followed. 94% of autoimmune venture funding goes to drug therapeutics. Everything else a patient needs shares the other 6%: the tools that shorten the wait for a diagnosis, match her to the right treatment the first time, and keep her well once she’s on it.</p>
+      <p>The Autoimmune Fund leads in those tools and co-invests in therapeutics. Every company must first clear one test: will it help patients within ten years?</p>
+      <p>This fund is for partners who think in decades, want their capital to do that work, and expect a return for doing it. I’m investing my own capital in the fund. I’m building it for patients like me and for my 12 grandchildren.</p>
+      <div class="sign"><div class="avatar">Photo</div><div><strong>Bonnie Feldman, DDS, MBA</strong><br>Founder and Managing Partner</div></div>
+      <div class="row" style="margin-top:28px"><a class="btn btn-primary" href="#briefing">Request a briefing</a></div>
+      <p class="note">Letter shortened for the mockup. “More than 50 million” here and “24–50M” on the home page need one figure.</p>
+    </article>`;
+  if (report) {
+    const other = reports.find(r => r.id !== report.id);
+    return `
+    <article class="wrap page">
+      <a class="back" href="#research">All research</a>
+      <div class="eyebrow">${report.date} · Report preview</div>
+      <h1>${report.title}</h1>
+      <p class="lede">${report.text}</p>
+      <h2>What the report covers</h2>
+      <ul>${report.topics.map(t => `<li>${t}</li>`).join("")}</ul>
+      <p style="margin-top:24px"><a href="#${other.id}">Preview the other report</a></p>
+    </article>`;
+  }
+  if (route === "judy") return `
+    <article class="wrap page">
+      <a class="back" href="#home">Back to patient voices</a>
+      <div class="eyebrow">A patient journey</div>
+      <h1>Judy, 22: from the first symptom to a name for it</h1>
+      <p class="lede">Painful, unpredictable GI symptoms and hip pain. Six specialists for one hip. Months of waiting.</p>
+      <p class="note" style="margin-bottom:28px">Judy is a composite, drawn from patient accounts gathered at Stanford Medicine X in 2015. Her words come from those accounts.</p>
+      <ol class="judy">${judy.map(j => `<li><b>${j[0]}</b><div><span class="eyebrow">${j[2]}</span><h3>${j[1]}</h3><p>${j[3]}</p><blockquote>“${j[4]}”</blockquote></div></li>`).join("")}</ol>
+      <div class="judy-close">
+        <h2>Every stage is a place to shorten the wait</h2>
+        <p>Earlier prediction and diagnosis, care that connects her specialists, and tools that keep her well. That is where we invest.</p>
+        <div class="row" style="margin-top:18px"><a class="btn btn-primary" href="#thesis">See the thesis</a></div>
+      </div>
+    </article>`;
+  if (route === "thesis") return `
+    <article class="wrap page">
+      <div class="eyebrow">Thesis</div>
+      <h1>Investing across autoimmune care</h1>
+      <p class="lede">We look for companies that can improve care and build durable businesses, from earlier diagnosis to new medicines and the tools that help clinicians choose, monitor and adjust treatment.</p>
+      <h2>The Immune Stack, in order</h2>
+      <ol class="stack">${layers.map((l,i) => `<li><b>${i+1}</b><span>${l[0]}<small>${l[1]}</small></span></li>`).join("")}</ol>
+      <p class="note">94% of autoimmune venture funding goes to drug therapeutics. The other six layers share 6%.</p>
+      <h2>How we think</h2>
+      <details><summary>Why now · Inflection Window</summary><p>We examine how advances in Immune Precision, Accelerated Aging and Female Biology shape what companies can build.</p></details>
+      <details><summary>How we choose · Convergence Lens</summary><p>We use the Convergence Lens to score opportunities. For a diagnostic tool, we ask whether it changes a clinical decision, fits the workflow and has a clear buyer.</p></details>
+      <div class="row" style="margin-top:28px"><a class="btn btn-primary" href="#briefing">Request a briefing</a></div>
+    </article>`;
+  if (route === "research") return `
+    <section class="wrap page">
+      <div class="eyebrow">Research</div>
+      <h1>Research and resources</h1>
+      <p class="lede">Where autoimmune care falls short, and where venture investment can make a difference.</p>
+      <h2>Reports</h2>
+      ${reportList()}
+    </section>`;
+  if (route === "team") return `
+    <section class="wrap page">
+      <div class="eyebrow">Team</div>
+      <h1>The people behind the Fund</h1>
+      <div class="founder">
+        <div>
+          <p class="lede"><strong>Dr. Bonnie Feldman, DDS, MBA</strong><br>Founder and Managing Partner</p>
+          <p style="margin-top:12px">Bonnie has seen autoimmune disease as a patient, a provider, an analyst, an operator and a network builder.</p>
+          <div class="row" style="margin-top:24px"><a class="btn btn-primary" href="#founders-letter">Read Bonnie’s letter</a></div>
+        </div>
+        <div class="portrait">Portrait of Bonnie</div>
+      </div>
+      <h2>Five vantage points</h2>
+      <ul class="vantage">
+        <li><h3>Patient</h3><p>Years moving between specialists before a diagnosis. Since 2015, an advocate with 400+ patient conversations.</p></li>
+        <li><h3>Provider</h3><p>Trained as a dentist; built and ran two dental practices.</p></li>
+        <li><h3>Analyst</h3><p>Fourteen years as a Wall Street healthcare equity analyst, covering 500+ companies.</p></li>
+        <li><h3>Operator</h3><p>Co-founder and Chief Patient Officer of Rheumission, a virtual rheumatology practice, closed in 2025.</p></li>
+        <li><h3>Network</h3><p>100+ talks, including TEDx, SXSW and Stanford Medicine X. Women’s HealthX Startup Advisory Board.</p></li>
+      </ul>
+      <h2>Fellows</h2>
+      <p class="lede" style="margin-bottom:22px">Graduate students and early-career researchers who work on the Fund’s reports and company reviews.</p>
+      <div class="fellows">
+        ${team.map(p => `<article class="fellow"><span class="face" role="img" aria-label="Photo of ${p.name}">${initials(p.name)}</span><span class="role">${p.role}</span><h3>${p.name}</h3><p class="school">${p.school}</p><p>${p.focus}</p></article>`).join("")}
+        <article class="fellow add"><span class="face" aria-hidden="true">+</span><h3>Next fellow</h3><p class="school">Each card needs a photo, name, title, school, one-line focus and a LinkedIn link.</p></article>
+      </div>
+    </section>`;
+  if (route === "briefing") return `
+    <section class="wrap page">
+      <div class="eyebrow">Briefing</div>
+      <h1>If you want your capital doing this work, let’s talk</h1>
+      <p class="lede">A 30-minute conversation about the fund’s thesis and opportunities across autoimmune care.</p>
+      <p class="note">This prototype does not take requests. On the live site this page holds the request form.</p>
+    </section>`;
+  return null;
+}
+
+let waitHandler = null;
+function setupWait(){
+  if (waitHandler) { window.removeEventListener("scroll", waitHandler); waitHandler = null; }
+  const sec = document.querySelector(".wait");
+  if (!sec) return;
+  const items = [...sec.querySelectorAll(".wait-list li")];
+  const paint = pr => items.forEach((li, i) => li.classList.toggle("struck", pr > 0.08 + i * 0.12));
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.innerWidth < 760;
+  if (still) { sec.classList.add("still"); paint(1); return; }
+  waitHandler = () => {
+    const r = sec.getBoundingClientRect();
+    const span = sec.offsetHeight - window.innerHeight;
+    paint(Math.max(0, Math.min(1, -r.top / Math.max(span, 1))));
+  };
+  window.addEventListener("scroll", waitHandler, {passive:true});
+  waitHandler();
+}
+
+function setupFilter(){
+  const bar = document.querySelector(".stackbar");
+  if (!bar) return;
+  const notes = document.getElementById("notes");
+  const noteLine = document.getElementById("filter-note");
+  let active = 0;
+  const apply = n => {
+    active = n;
+    notes.innerHTML = notesHTML(n);
+    bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.layer === n)));
+    noteLine.innerHTML = n ? `Showing ${layers[n-1][0]} · <button type="button" id="show-all">Show all ${wishes.length}</button>` : `Showing all ${wishes.length} voices.`;
+    const all = document.getElementById("show-all");
+    if (all) all.onclick = () => apply(0);
+  };
+  bar.querySelectorAll("button").forEach(b => b.onclick = () => apply(active === +b.dataset.layer ? 0 : +b.dataset.layer));
+}
+
+const main = document.querySelector("main");
+function render(){
+  const route = location.hash.slice(1) || "home";
+  main.innerHTML = (route === "home" ? null : pages(route)) || home();
+  document.querySelectorAll("nav [data-nav]").forEach(a => {
+    const on = a.dataset.nav === route || (a.dataset.nav === "research" && reports.some(r => r.id === route)) || (a.dataset.nav === "team" && route === "founders-letter");
+    on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+  setupWait();
+  setupFilter();
+  const dlg = document.getElementById("video-dialog");
+  const play = document.getElementById("play-video");
+  if (play) play.onclick = () => dlg.showModal();
+}
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#main") return;
+  render();
+  main.focus({preventScroll:true});
+});
+const vdlg = document.getElementById("video-dialog");
+vdlg.querySelector(".vd-close").onclick = () => vdlg.close();
+vdlg.querySelector(".vd-link").addEventListener("click", () => vdlg.close());
+vdlg.addEventListener("click", e => { if (e.target === vdlg) vdlg.close(); });
+render();
+}
+</script>

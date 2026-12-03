@@ -98,6 +98,10 @@ footer { background: var(--red); padding: 2rem 3rem; display: flex; justify-cont
 
 /* contrast-aa */
 .project-tag, .case-section .section-label, .glance-label, .page-guide-chips a b, .section-nav a.active { color: #C4231A; }
+.proto-link { margin: 0.25rem 0 1.75rem; }
+.proto-link a, .ro-link { display: inline-block; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C4231A; text-decoration: none; border-bottom: 2px solid #C4231A; padding-bottom: 2px; }
+.ro-link { margin-left: 0.25rem; }
+.proto-link a:hover, .ro-link:hover { color: var(--navy); border-color: var(--navy); }
 /* ruled-out */
 .ro-card { background: #FFFFFF; border: 1px solid rgba(13,27,42,0.1); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
 .ro-name { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; color: var(--navy); margin: 0 0 1rem; }
@@ -216,7 +220,7 @@ img.zoom-on { cursor: zoom-in; }
         <div class="ro-card reveal">
             <p class="ro-name">Map filters</p>
             <figure class="ro-fig"><img src="kardder-map-iterations.png" alt="Map filter iterations: Post, Event, and Restaurants filters applied" class="zoomable"><figcaption><span class="ro-tag">Explored</span> How Post, Event, and category filters reshape the pins and the list below</figcaption></figure>
-            <p class="ro-verdict">Two lessons. People couldn't always tell a filter was on, so the active filter needed a visible tag, like "Events" beside "In Your Area." And a long row of category chips overwhelmed them, so I cut it down.</p>
+            <p class="ro-verdict">Two lessons. People couldn't always tell a filter was on, so the active filter needed a visible tag, like "Events" beside "In Your Area." And a long row of category chips overwhelmed them, so I cut nine down to five. <a class="ro-link" href="kardder-map.html">Try the filters in the prototype &#8594;</a></p>
         </div>
         <h3 class="subsection-heading">The Cognitive Science Behind It</h3>
         <p class="section-text">Both decisions come from what I studied at UCLA. Moving interests out of signup is progressive disclosure: fewer choices up front (Hick's law) and less to hold in mind at once. Distinct map shapes use Gestalt grouping, so people sort the map at a glance instead of reading each pin. Across the app I leaned on recognition over recall, using icons and patterns people already know so the interface asks them to recognize, not remember.</p>
@@ -257,6 +261,7 @@ img.zoom-on { cursor: zoom-in; }
         <p class="section-label">05</p>
         <h2 class="section-heading">The Map System</h2>
         <p class="section-text">The interactive map was the most complex feature I owned: a live view of people, posts, and events happening nearby. I designed the full system from the base map through filtering, event previews, and detailed sort controls, iterating through many design cycles along the way.</p>
+        <p class="proto-link"><a href="kardder-map.html">Try the map in the interactive prototype &#8594;</a></p>
         <h3 class="subsection-heading">Base Map &amp; Density</h3>
         <p class="section-text">The default map shows nearby hotspots with a live user density indicator ("350 users within 0.25 mi") and a bottom sheet listing what's "In Your Area." Category chips (Restaurants, Clubs, Bars, Gyms, Cigar Lounges) let users quickly narrow the view.</p>
         <img src="kardder-map-basic.png" alt="Kardder base map view" class="case-img zoomable reveal">
