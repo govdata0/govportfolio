@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kardder Case Study | Govind O'Campo, Product Designer</title>
+    <meta name="description" content="How I led product design for Kardder, a location-based social app: research with UCLA students, the live map, onboarding, and 100+ screens, now live in the App Store.">
+    <meta name="author" content="Govind O'Campo">
+    <link rel="canonical" href="https://govportfolio.netlify.app/kardder.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Govind O'Campo">
+    <meta property="og:title" content="Kardder Case Study | Govind O'Campo, Product Designer">
+    <meta property="og:description" content="How I led product design for Kardder, a location-based social app: research with UCLA students, the live map, onboarding, and 100+ screens, now live in the App Store.">
+    <meta property="og:image" content="https://govportfolio.netlify.app/kardder-appstore.png">
+    <meta property="og:url" content="https://govportfolio.netlify.app/kardder.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kardder Case Study | Govind O'Campo, Product Designer">
+    <meta name="twitter:description" content="How I led product design for Kardder, a location-based social app: research with UCLA students, the live map, onboarding, and 100+ screens, now live in the App Store.">
+    <meta name="twitter:image" content="https://govportfolio.netlify.app/kardder-appstore.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+:root { --red: #E02B20; --red-light: #FF4438; --navy: #0D1B2A; --navy-light: #1B2D45; --cream: #F2F0ED; --white: #FFFFFF; --gray: #666666; --font-display: 'Bebas Neue', sans-serif; --font-body: 'DM Sans', sans-serif; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); background: var(--cream); color: var(--navy); overflow-x: hidden; }
+::selection { background: var(--red); color: var(--white); }
+nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1rem 3rem; display: flex; justify-content: space-between; align-items: center; background: rgba(242,240,237,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(13,27,42,0.06); }
+.nav-logo { font-family: var(--font-display); color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; }
+.nav-logo img { height: 72px; width: auto; display: block; }
+.back-link { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.3s ease; }
+.back-link:hover { color: var(--red); }
+.project-hero { padding: 10rem 3rem 5rem; text-align: center; position: relative; overflow: hidden; }
+.project-hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 80% 20%, rgba(224,43,32,0.06) 0%, transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(13,27,42,0.04) 0%, transparent 50%); z-index: 0; }
+.project-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.project-tag { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 1.5rem; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.2s forwards; }
+.project-title { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; color: var(--navy); margin-bottom: 1.5rem; opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s ease 0.4s forwards; }
+.project-subtitle { font-size: 1.15rem; line-height: 1.7; color: var(--gray); max-width: 600px; margin: 0 auto; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.6s forwards; }
+.details-bar { background: var(--navy); padding: 3rem; }
+.details-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.detail-item { text-align: center; }
+.detail-label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red-light); margin-bottom: 0.5rem; }
+.detail-value { font-family: var(--font-display); font-size: 1.25rem; color: var(--white); letter-spacing: 0.03em; }
+.case-section { max-width: 900px; margin: 0 auto; padding: 6rem 3rem; }
+.case-section + .case-section { padding-top: 0; }
+.section-label { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 1.5rem; }
+.section-heading { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); line-height: 1; color: var(--navy); margin-bottom: 2rem; }
+.subsection-heading { font-family: var(--font-display); font-size: 1.6rem; color: var(--navy); margin: 2.5rem 0 1rem; letter-spacing: 0.02em; }
+.section-text { font-size: 1.05rem; line-height: 1.8; color: var(--gray); margin-bottom: 1.5rem; }
+.case-img { width: 100%; border-radius: 8px; margin: 2rem 0; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+.case-img.plain { box-shadow: none; border: 1px solid rgba(13,27,42,0.08); }
+.case-img.small { max-width: 360px; display: block; margin: 2rem auto; }
+img.zoomable { cursor: zoom-in; }
+.phone-row { display: flex; gap: 1.5rem; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin: 2rem 0; }
+.phone-row img { width: 240px; height: auto; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.18); }
+/* Slideshow */
+.slideshow { margin: 2.5rem 0; }
+.ss-frame { background: var(--navy); border-radius: 12px; padding: 1.5rem; display: flex; align-items: center; justify-content: center; min-height: 340px; overflow: hidden; }
+.slide { display: none; width: 100%; text-align: center; }
+.slide img { max-width: 100%; max-height: 76vh; width: auto; height: auto; object-fit: contain; border-radius: 6px; cursor: zoom-in; margin: 0 auto; }
+.ss-caption { text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.78); margin-top: 0.9rem; font-style: italic; }
+.ss-controls { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 1.1rem; }
+.ss-btn { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(13,27,42,0.15); background: transparent; color: var(--navy); font-size: 1.15rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+.ss-btn:hover { border-color: var(--red); background: var(--red); color: #fff; }
+.ss-dots { display: flex; gap: 0.5rem; }
+.ss-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(13,27,42,0.2); border: none; cursor: pointer; padding: 0; transition: all 0.3s ease; }
+.ss-dot.active { background: var(--red); width: 22px; border-radius: 4px; }
+.ss-count { font-size: 0.8rem; color: var(--gray); letter-spacing: 0.05em; }
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; background: rgba(13,27,42,0.94); display: none; align-items: center; justify-content: center; z-index: 3000; cursor: zoom-out; padding: 1.5rem; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 97vw; max-height: 94vh; object-fit: contain; border-radius: 6px; box-shadow: 0 20px 80px rgba(0,0,0,0.5); }
+.lightbox-hint { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.7); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.divider { max-width: 900px; margin: 0 auto; padding: 0 3rem; }
+.divider hr { border: none; height: 1px; background: rgba(13,27,42,0.1); }
+.download-btn { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 1rem 2.25rem; background: var(--red); color: var(--white); text-decoration: none; transition: all 0.3s ease; }
+.download-btn:hover { background: var(--navy); transform: translateY(-2px); }
+.next-project { background: var(--navy); padding: 5rem 3rem; text-align: center; }
+.next-project .section-label { color: var(--red-light); }
+.next-project-name { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--white); text-decoration: none; display: inline-block; transition: color 0.3s ease; }
+.next-project-name:hover { color: var(--red-light); }
+footer { background: var(--red); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-email { color: var(--white); font-size: 0.9rem; font-style: italic; }
+.footer-email a { color: var(--white); text-decoration: none; font-style: normal; font-weight: 500; }
+.footer-email a:hover { text-decoration: underline; }
+.footer-copy { color: #FFFFFF; font-size: 0.85rem; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 768px) { nav { padding: 0.75rem 1.5rem; } .nav-logo img { height: 56px; } .project-hero { padding: 8rem 1.5rem 3rem; } .details-grid { grid-template-columns: 1fr 1fr; } .case-section { padding: 4rem 1.5rem; } .next-project { padding: 4rem 1.5rem; } .phone-row img { width: 150px; } .ss-frame { padding: 0.75rem; min-height: 260px; } footer { flex-direction: column; gap: 0.75rem; text-align: center; padding: 1.5rem; } }
+
+.glance { max-width: 900px; margin: 0 auto; padding: 3.5rem 3rem 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.glance-item { border-top: 3px solid var(--red); padding-top: 1rem; min-width: 0; }
+.glance-label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-bottom: 0.5rem; }
+.glance-text { font-size: 1rem; line-height: 1.6; color: var(--navy); }
+@media (max-width: 768px) { .glance { grid-template-columns: 1fr; padding: 2.5rem 1.5rem 0; gap: 1.5rem; } }
+
+/* contrast-aa */
+.project-tag, .case-section .section-label, .glance-label, .page-guide-chips a b, .section-nav a.active { color: #C4231A; }
+.proto-link { margin: 0.25rem 0 1.75rem; }
+.proto-link a, .ro-link { display: inline-block; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C4231A; text-decoration: none; border-bottom: 2px solid #C4231A; padding-bottom: 2px; }
+.ro-link { margin-left: 0.25rem; }
+.proto-link a:hover, .ro-link:hover { color: var(--navy); border-color: var(--navy); }
+/* ruled-out */
+.ro-card { background: #FFFFFF; border: 1px solid rgba(13,27,42,0.1); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+.ro-name { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; color: var(--navy); margin: 0 0 1rem; }
+.ro-fig { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.ro-fig img { width: 100%; max-height: 460px; object-fit: contain; background: #F2F0ED; border-radius: 8px; cursor: zoom-in; }
+.ro-fig figcaption { font-size: 0.88rem; color: #4A4F57; line-height: 1.5; }
+.ro-pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; align-items: end; }
+.ro-tag { display: inline-block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgba(13,27,42,0.08); color: var(--navy); margin-right: 0.35rem; vertical-align: 1px; }
+.ro-tag.ro-ship { background: #C4231A; color: #FFFFFF; }
+.ro-verdict { margin: 1rem 0 0; font-size: 1rem; line-height: 1.65; color: var(--navy); }
+@media (max-width: 640px) { .ro-card { padding: 1.1rem; } .ro-pair { grid-template-columns: 1fr; } }
+/* browse-kit 2 */
+.page-guide { max-width: 900px; margin: 0 auto; padding: 2.5rem 3rem 0; }
+.page-guide-meta { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.9rem; }
+.page-guide-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.page-guide-chips a { font-size: 0.82rem; font-weight: 500; color: var(--navy); text-decoration: none; border: 1px solid rgba(13,27,42,0.18); border-radius: 999px; padding: 0.35rem 0.85rem; background: rgba(255,255,255,0.6); transition: all 0.2s ease; }
+.page-guide-chips a:hover { border-color: var(--red); color: var(--red); }
+.page-guide-chips a b { color: #C4231A; font-weight: 600; margin-right: 0.35rem; }
+@media (max-width: 768px) { .page-guide { padding: 2rem 1.5rem 0; } }
+.zoom-lb { flex-direction: column; gap: 0.9rem; }
+.zoom-lb img { max-height: 84vh; }
+.zoom-cap { color: rgba(255,255,255,0.85); font-size: 0.9rem; text-align: center; max-width: 90vw; }
+.zoom-cap span { color: var(--red-light); font-weight: 600; letter-spacing: 0.1em; margin-right: 0.6rem; }
+.zoom-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: rgba(13,27,42,0.6); color: #fff; font-size: 1.2rem; cursor: pointer; }
+.zoom-arrow:hover { background: var(--red); border-color: var(--red); }
+.zoom-arrow.p { left: 1rem; } .zoom-arrow.n { right: 1rem; }
+/* browse-kit */
+.read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--red); z-index: 1100; }
+.case-section { scroll-margin-top: 120px; }
+.section-nav { position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%); z-index: 900; display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-end; }
+.section-nav a { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+.section-nav .t { opacity: 0; max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(242,240,237,0.92); padding: 0.15rem 0.45rem; border-radius: 3px; transition: opacity 0.2s ease; }
+.section-nav:hover .t, .section-nav a.active .t, .section-nav a:focus-visible .t { opacity: 1; }
+.section-nav i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--gray); background: var(--cream); flex: 0 0 auto; transition: all 0.2s ease; }
+.section-nav a.active { color: var(--red); }
+.section-nav a.active i { background: var(--red); border-color: var(--red); transform: scale(1.25); }
+@media (max-width: 1360px) { .section-nav { display: none; } }
+img.zoom-on { cursor: zoom-in; }
+.zoom-lb { position: fixed; inset: 0; background: rgba(13,27,42,0.94); display: none; align-items: center; justify-content: center; z-index: 3000; cursor: zoom-out; padding: 1.5rem; }
+.zoom-lb.open { display: flex; }
+.zoom-lb img { max-width: 97vw; max-height: 94vh; object-fit: contain; border-radius: 6px; }
+.project-pager-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.pager-link { text-decoration: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.pager-link.prev { text-align: left; align-items: flex-start; }
+.pager-link.next { text-align: right; align-items: flex-end; }
+.pager-label { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red-light); }
+.pager-name { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.75rem); line-height: 1.05; color: var(--white); transition: color 0.3s ease; }
+.pager-link:hover .pager-name { color: var(--red-light); }
+.pager-all { display: inline-block; margin-top: 2.5rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; }
+.pager-all:hover { color: var(--white); }
+@media (max-width: 640px) { .project-pager-inner { grid-template-columns: 1fr; gap: 2.25rem; } .pager-link.next { text-align: left; align-items: flex-start; } }
+/* phone-taps: 44px touch targets on phones */
+@media (max-width: 768px) {
+  .back-link, .pager-all, .proto-open, .proto-link a, .ro-link, .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .page-guide-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1.5rem; padding: 0 1.5rem 0.25rem; scroll-padding: 0 1.5rem; }
+  .page-guide-chips::-webkit-scrollbar { display: none; }
+  .page-guide-chips a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .chip { min-height: 44px; }
+  .process .loop { padding: 0; } .process .loop a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; }
+}
+/* project-rail: left sidebar listing every project, current one opened into its sections */
+.project-rail { position: fixed; left: 1.5rem; top: 8.5rem; width: 188px; max-height: calc(100vh - 10rem); overflow-y: auto; scrollbar-width: none; z-index: 900; display: none; flex-direction: column; gap: 0.2rem; font-family: var(--font-body); opacity: 0; transform: translateX(-8px); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
+.project-rail::-webkit-scrollbar { display: none; }
+.project-rail.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.project-rail .pr-all { font-size: 0.85rem; font-weight: 500; color: rgba(13,27,42,0.62); text-decoration: none; margin-bottom: 0.9rem; }
+.project-rail .pr-all:hover { color: var(--navy); }
+.project-rail .pr-head { font-size: 0.78rem; color: rgba(13,27,42,0.55); margin: 0.9rem 0 0.25rem; }
+.project-rail .pr-head:first-of-type { margin-top: 0; }
+.pr-item { display: flex; flex-direction: column; }
+.pr-row { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
+.pr-row a, .pr-row span.pr-name { font-size: 0.92rem; font-weight: 500; line-height: 1.3; color: rgba(13,27,42,0.62); text-decoration: none; padding: 0.22rem 0; transition: color 0.2s ease; }
+.pr-row a:hover { color: var(--navy); }
+.pr-item.is-current .pr-name { color: var(--navy); font-weight: 600; }
+.pr-toggle { flex: 0 0 auto; width: 22px; height: 22px; border: 0; background: none; cursor: pointer; color: rgba(13,27,42,0.45); display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; }
+.pr-toggle:hover { color: var(--navy); background: rgba(13,27,42,0.06); }
+.pr-toggle svg { width: 10px; height: 10px; transition: transform 0.2s ease; }
+.pr-item.is-open .pr-toggle svg { transform: rotate(90deg); }
+.pr-secs { overflow: hidden; height: 0; transition: height 0.22s ease; }
+.pr-secs ol { list-style: none; margin: 0.15rem 0 0.45rem; padding: 0 0 0 0.75rem; border-left: 1px solid rgba(13,27,42,0.14); display: flex; flex-direction: column; gap: 0.05rem; }
+.pr-secs a { display: block; font-size: 0.8rem; line-height: 1.35; color: rgba(13,27,42,0.6); text-decoration: none; padding: 0.2rem 0; position: relative; }
+.pr-secs a:hover { color: var(--navy); }
+.pr-secs a.active { color: #C4231A; font-weight: 600; }
+.pr-secs a.active::before { content: ""; position: absolute; left: calc(-0.75rem - 1px); top: 0.2rem; bottom: 0.2rem; width: 2px; background: #C4231A; }
+.pr-secs .pr-wait { font-size: 0.78rem; color: rgba(13,27,42,0.5); padding: 0.2rem 0; }
+.project-rail a:focus-visible, .pr-toggle:focus-visible { outline: 2px solid #C4231A; outline-offset: 2px; border-radius: 2px; }
+@media (min-width: 1280px) { .project-rail { display: flex; } .section-nav { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .project-rail, .pr-secs, .pr-toggle svg { transition: none; } }
+</style>
+</head>
+<body>
+    <nav><a href="index.html" class="nav-logo"><img src="go-logo.png" alt="Govind O'Campo"></a><a href="index.html#portfolio" class="back-link">&#8592; Back to Portfolio</a></nav>
+
+    <section class="project-hero">
+        <div class="project-hero-content">
+            <p class="project-tag">Product Design</p>
+            <h1 class="project-title">Kardder</h1>
+            <p class="project-subtitle">Leading end-to-end product design for a location-based social app that turns real-time proximity into genuine connection, spanning onboarding, profiles, a live map, event ticketing, payments, and marketing.</p>
+        </div>
+    </section>
+
+    <div class="details-bar">
+        <div class="details-grid">
+            <div class="detail-item"><p class="detail-label">Role</p><p class="detail-value">Lead Product Designer &amp; Intern Supervisor</p></div>
+            <div class="detail-item"><p class="detail-label">Timeline</p><p class="detail-value">Jan 2024 to Jun 2025</p></div>
+            <div class="detail-item"><p class="detail-label">Tools</p><p class="detail-value">Figma, Adobe Illustrator</p></div>
+            <div class="detail-item"><p class="detail-label">Type</p><p class="detail-value">Mobile App UX/UI</p></div>
+        </div>
+    </div>
+
+    <div class="glance" aria-label="At a glance">
+        <div class="glance-item"><p class="glance-label">Problem</p><p class="glance-text">Social apps define “nearby” loosely. Kardder needed real-time, interest-based discovery, and new users needed help finding their way.</p></div>
+        <div class="glance-item"><p class="glance-label">What I did</p><p class="glance-text">Owned the app's UX end to end, from onboarding to the live map, backed by over a dozen usability tests with UCLA students, while leading 4 to 6 design interns.</p></div>
+        <div class="glance-item"><p class="glance-label">Outcome</p><p class="glance-text">Campus pop-ups lifted signups from about 5 to about 20 a week. The redesigns cut first-week deletions to about 25 a week. Live in the App Store.</p></div>
+    </div>
+
+    <div class="case-section">
+        <img src="kardder-appstore.png" alt="Kardder App Store showcase" class="case-img plain zoomable reveal">
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">01</p>
+        <h2 class="section-heading">The Problem</h2>
+        <p class="section-text">Kardder is built on a simple belief: the most memorable connections happen in the places we frequent, in real time, yet most social platforms define "nearby" loosely, surfacing profiles from weeks ago or across an entire city. Kardder closes that gap with genuine, in the moment discovery.</p>
+        <p class="section-text">As Lead Product Designer, I owned the app's UX end to end, designing 100+ screens and flows in Figma with full developer handoff, while supervising 4 to 6 UCLA-based design interns. This page covers the work that mattered most: onboarding, shared-interest browse, and the live map.</p>
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">02</p>
+        <h2 class="section-heading">Research &amp; Decisions</h2>
+        <p class="section-text">Kardder's first users were UCLA students, so I tested with them. Through on-campus pop-ups and over a dozen moderated usability tests, we traded a free yerba mate for a few minutes with the app. Students worked through real flows while I watched, then told us what tripped them up. These sessions shaped the map and the shared-interest features. I also studied how Tinder and Bumble structure their Explore views.</p>
+        <h3 class="subsection-heading">Decision 1: Interests Out of Signup</h3>
+        <p class="section-text">Watching students sign up, I saw attention drop within 2 to 3 seconds whenever a step felt long, far faster than I expected. Picking interests at signup was one of those steps. I made it optional and taught it later instead: a timed tutorial bubble appears the first time a signed-in user opens Explore, showing how a profile's interests work. The onboarding redesign cut 4 clicks from signup to the first meaningful interaction.</p>
+        <h3 class="subsection-heading">Decision 2: Shapes on the Map</h3>
+        <p class="section-text">The map shows two things people want: matched profiles nearby, and events where a connection can turn into a meetup. At first both appeared the same way. I put the map in front of about 20 students. In the first round, roughly 13 understood it after some effort, and 7 got lost on what each icon meant. That count is my own estimate, not a tracked test, but it showed the icons needed clearer meaning. Giving profiles and events distinct shapes let people move through the map and find what they wanted.</p>
+        <h3 class="subsection-heading">What I Tried and Ruled Out</h3>
+        <p class="section-text">Most screens went through several versions before one shipped. Here are three, with what I tried and why the final won.</p>
+        <div class="ro-card reveal">
+            <p class="ro-name">Tutorial tips</p>
+            <figure class="ro-fig"><img src="kardder-tut-ideation.png" alt="Three tutorial tip treatments: blurred background, colored background with arrow, and stronger drop shadow" class="zoomable"><figcaption><span class="ro-tag">Explored</span> Blurred background, colored callout with arrow, and stronger drop shadow</figcaption></figure>
+            <p class="ro-verdict"><span class="ro-tag ro-ship">Shipped</span> The blurred background. The screen stays visible behind the tip, but the blur tells users exactly where to focus during the tutorial.</p>
+        </div>
+        <div class="ro-card reveal">
+            <p class="ro-name">Event tickets</p>
+            <div class="ro-pair">
+                <figure class="ro-fig"><img src="kardder-ticket-early.png" alt="Early ticket designs: one hides the barcode behind a View Barcode link, one shows a small QR code in a pop-up" class="zoomable"><figcaption><span class="ro-tag">Explored</span> Early versions: the code behind a "View Barcode" tap, then a small QR in a pop-up</figcaption></figure>
+                <figure class="ro-fig"><img src="kardder-ticket-final.png" alt="Final event ticket with a large QR code at the top" class="zoomable"><figcaption><span class="ro-tag ro-ship">Shipped</span> A large QR code first, details below</figcaption></figure>
+            </div>
+            <p class="ro-verdict">At the door, nobody should have to dig for their ticket. Putting the code up front removed the extra tap.</p>
+        </div>
+        <div class="ro-card reveal">
+            <p class="ro-name">Map filters</p>
+            <figure class="ro-fig"><img src="kardder-map-iterations.png" alt="Map filter iterations: Post, Event, and Restaurants filters applied" class="zoomable"><figcaption><span class="ro-tag">Explored</span> How Post, Event, and category filters reshape the pins and the list below</figcaption></figure>
+            <p class="ro-verdict">Two lessons. People couldn't always tell a filter was on, so the active filter needed a visible tag, like "Events" beside "In Your Area." And a long row of category chips overwhelmed them, so I cut nine down to five. <a class="ro-link" href="kardder-map.html">Try the filters in the prototype &#8594;</a></p>
+        </div>
+        <h3 class="subsection-heading">The Cognitive Science Behind It</h3>
+        <p class="section-text">Both decisions come from what I studied at UCLA. Moving interests out of signup is progressive disclosure: fewer choices up front (Hick's law) and less to hold in mind at once. Distinct map shapes use Gestalt grouping, so people sort the map at a glance instead of reading each pin. Across the app I leaned on recognition over recall, using icons and patterns people already know so the interface asks them to recognize, not remember.</p>
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">03</p>
+        <h2 class="section-heading">Onboarding &amp; Tutorials</h2>
+        <p class="section-text">I designed the pre-account onboarding carousel that sells Kardder's value, then the account setup flow, with optional steps clearly marked so users know what they can skip.</p>
+        <img src="kardder-onboarding.png" alt="Kardder onboarding carousel screens" class="case-img zoomable reveal">
+        <p class="section-text">The setup flow balances required and optional steps to reduce friction. I iterated on the system continuously: making gallery photos skippable, removing the interest selection requirement from account creation, adopting the Greycliff typeface, and clearly labeling optional pages, all to get users to their first meaningful interaction faster.</p>
+        <img src="kardder-setup-flow.png" alt="Kardder first-time setup flow" class="case-img plain zoomable reveal">
+        <h3 class="subsection-heading">The Tutorial System</h3>
+        <p class="section-text">Because Kardder packs in a lot, I also designed its in-app tutorial system: contextual pop-ups and coach marks for each core surface. After testing three tip styles (see Research &amp; Decisions), the blurred background shipped: it guides without hiding the screen. Step through the walkthroughs below, or click any image to enlarge it.</p>
+        <div class="slideshow" id="ss-tutorials">
+        <div class="ss-frame"><div class="slide"><img src="kardder-tut-home.png" alt="Home page tutorial" class="zoomable"><p class="ss-caption">Home timeline walkthrough</p></div><div class="slide"><img src="kardder-tut-browse.png" alt="Browse tutorial" class="zoomable"><p class="ss-caption">Browse &amp; Explore walkthrough</p></div><div class="slide"><img src="kardder-tut-profile.png" alt="Profile tutorial" class="zoomable"><p class="ss-caption">Profile view walkthrough</p></div><div class="slide"><img src="kardder-tut-map1.png" alt="Map tutorial" class="zoomable"><p class="ss-caption">Map walkthrough</p></div><div class="slide"><img src="kardder-tut-createpost.png" alt="Create a post tutorial" class="zoomable"><p class="ss-caption">Create a post walkthrough</p></div></div>
+        <div class="ss-controls">
+            <button class="ss-btn ss-prev" aria-label="Previous">&#8592;</button>
+            <div class="ss-dots"><button class="ss-dot" data-i="0" aria-label="Slide 1"></button><button class="ss-dot" data-i="1" aria-label="Slide 2"></button><button class="ss-dot" data-i="2" aria-label="Slide 3"></button><button class="ss-dot" data-i="3" aria-label="Slide 4"></button><button class="ss-dot" data-i="4" aria-label="Slide 5"></button></div>
+            <button class="ss-btn ss-next" aria-label="Next">&#8594;</button>
+        </div>
+    </div>
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">04</p>
+        <h2 class="section-heading">Browse &amp; Shared Interests</h2>
+        <p class="section-text">The home feed centers on discovery: stories, nearby events, and community posts that keep users in the loop. I designed posts to carry an "Associated Interest" tag, tying every piece of content back to the shared interest system that powers the app.</p>
+        <img src="kardder-home.png" alt="Kardder home feed" class="case-img zoomable reveal">
+        <p class="section-text">I redesigned the browse section to surface people by shared interests, grouping nearby users under categories like Whiskey, Cocktails, and Nightlife. The Explore view offers curated entry points (Nearby Users, New Users, Online Now, Active Today, Verified Users) so users can find their community however they prefer to search.</p>
+        <img src="kardder-browse.png" alt="Kardder browse and explore screens" class="case-img zoomable reveal">
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">05</p>
+        <h2 class="section-heading">The Map System</h2>
+        <p class="section-text">The interactive map was the most complex feature I owned: a live view of people, posts, and events happening nearby. I designed the full system from the base map through filtering, event previews, and detailed sort controls, iterating through many design cycles along the way.</p>
+        <p class="proto-link"><a href="kardder-map.html">Try the map in the interactive prototype &#8594;</a></p>
+        <h3 class="subsection-heading">Base Map &amp; Density</h3>
+        <p class="section-text">The default map shows nearby hotspots with a live user density indicator ("350 users within 0.25 mi") and a bottom sheet listing what's "In Your Area." Category chips (Restaurants, Clubs, Bars, Gyms, Cigar Lounges) let users quickly narrow the view.</p>
+        <img src="kardder-map-basic.png" alt="Kardder base map view" class="case-img zoomable reveal">
+        <h3 class="subsection-heading">Filtering &amp; Sort Controls</h3>
+        <p class="section-text">I designed a dual-tab filter system for Posts and Events. Post filters cover gender and post type (Event, Open Invite, Local Hotspot, Looking For, Tips &amp; Tricks, Recommendations); event filters add a distance slider, date ranges, and event categories, giving users precise control over what surfaces on the map.</p>
+        <div class="phone-row reveal">
+            <img src="kardder-map-post-filter.png" alt="Post filter" class="zoomable">
+            <img src="kardder-filter-button.png" alt="Filter posts panel" class="zoomable">
+            <img src="kardder-map-activity.png" alt="Sort and filter events panel" class="zoomable">
+        </div>
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">06</p>
+        <h2 class="section-heading">More I Designed</h2>
+        <p class="section-text">Beyond the core flows, I designed most of Kardder's remaining surface area, from profiles and prompts to a full wallet, Stripe payouts, and event ticketing. Step through the highlights, or click any screen to enlarge it.</p>
+        <div class="slideshow" id="ss-more">
+        <div class="ss-frame"><div class="slide"><img src="kardder-map-event.png" alt="Map event preview" class="zoomable"><p class="ss-caption">Map event preview: check an event without leaving the map</p></div><div class="slide"><img src="kardder-profile-full.png" alt="Profile view and edit flow" class="zoomable"><p class="ss-caption">Profile view and edit flow, with ID verification</p></div><div class="slide"><img src="kardder-profile-media.png" alt="Add or delete photo and video flow" class="zoomable"><p class="ss-caption">Adding and deleting gallery photos and videos</p></div><div class="slide"><img src="kardder-profile-replace-photo.png" alt="Replace photo flow" class="zoomable"><p class="ss-caption">Replacing a gallery photo</p></div><div class="slide"><img src="kardder-connect-accounts.png" alt="Connect Instagram and Spotify" class="zoomable"><p class="ss-caption">Connecting Instagram and Spotify to a profile</p></div><div class="slide"><img src="kardder-video-prompt.png" alt="Video prompt flow" class="zoomable"><p class="ss-caption">Video prompt: record, review, replace</p></div><div class="slide"><img src="kardder-audio-prompt.png" alt="Audio prompt flow" class="zoomable"><p class="ss-caption">Audio prompt: record, play back, delete</p></div><div class="slide"><img src="kardder-poll-prompt.png" alt="Poll prompt flow" class="zoomable"><p class="ss-caption">Poll prompt creation, with validation</p></div><div class="slide"><img src="kardder-wallet.png" alt="Kardder Wallet from profile" class="zoomable"><p class="ss-caption">Kardder Wallet, opened from the profile</p></div><div class="slide"><img src="kardder-wallet-tickets.png" alt="Wallet tickets" class="zoomable"><p class="ss-caption">Tickets with Active and Expired states</p></div><div class="slide"><img src="kardder-stripe.png" alt="Stripe connection flow" class="zoomable"><p class="ss-caption">Stripe connection, so hosts get paid</p></div><div class="slide"><img src="kardder-event-wallet.png" alt="Event view from wallet" class="zoomable"><p class="ss-caption">Event view with RSVP and ticket access</p></div><div class="slide"><img src="kardder-ticket-final.png" alt="Final event ticket" class="zoomable"><p class="ss-caption">Final ticket design with a scannable QR code</p></div><div class="slide"><img src="kardder-ticket-modal.png" alt="Ticket detail modal" class="zoomable"><p class="ss-caption">Ticket detail from transactions</p></div><div class="slide"><img src="kardder-notifications.png" alt="Push notifications" class="zoomable"><p class="ss-caption">Push notifications on the lock screen</p></div><div class="slide"><img src="kardder-website.png" alt="Kardder marketing website" class="zoomable"><p class="ss-caption">Marketing site homepage</p></div></div>
+        <div class="ss-controls">
+            <button class="ss-btn ss-prev" aria-label="Previous">&#8592;</button>
+            <div class="ss-dots"><button class="ss-dot" data-i="0" aria-label="Slide 1"></button><button class="ss-dot" data-i="1" aria-label="Slide 2"></button><button class="ss-dot" data-i="2" aria-label="Slide 3"></button><button class="ss-dot" data-i="3" aria-label="Slide 4"></button><button class="ss-dot" data-i="4" aria-label="Slide 5"></button><button class="ss-dot" data-i="5" aria-label="Slide 6"></button><button class="ss-dot" data-i="6" aria-label="Slide 7"></button><button class="ss-dot" data-i="7" aria-label="Slide 8"></button><button class="ss-dot" data-i="8" aria-label="Slide 9"></button><button class="ss-dot" data-i="9" aria-label="Slide 10"></button><button class="ss-dot" data-i="10" aria-label="Slide 11"></button><button class="ss-dot" data-i="11" aria-label="Slide 12"></button><button class="ss-dot" data-i="12" aria-label="Slide 13"></button><button class="ss-dot" data-i="13" aria-label="Slide 14"></button><button class="ss-dot" data-i="14" aria-label="Slide 15"></button><button class="ss-dot" data-i="15" aria-label="Slide 16"></button></div>
+            <button class="ss-btn ss-next" aria-label="Next">&#8594;</button>
+        </div>
+    </div>
+        <p style="text-align:center;margin:2rem 0;"><a href="kardder-pitch-deck.pdf" target="_blank" class="download-btn">View Pitch Deck &darr;</a></p>
+    </div>
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">07</p>
+        <h2 class="section-heading">Results &amp; Impact</h2>
+        <p class="section-text">Kardder is live in the App Store, and about 90% of what I designed shipped: the live map, shared-interest browse, home feed, profiles, event views, paid-event tickets, and Stripe payouts.</p>
+        <p class="section-text">Our yerba mate pop-ups on campus grew weekly signups from about 5 to about 20. The redesigns made those gains last: after the tutorial research and a refined flow, the share of new users deleting the app in their first week fell from about 80% to about 45%, down to about 25 deletions a week, and students in our survey sessions reported a smoother experience. These are early-stage numbers, drawn from the app's signup and deletion data and our on-campus surveys.</p>
+        <p class="section-text">Beyond the product work, I supervised and mentored a UCLA-based cohort of 4 to 6 designers through weekly critiques, hands-on collaboration on profile prompts and interest categories, and the final browse redesign.</p>
+        <h3 class="subsection-heading">What I'd Do Differently</h3>
+        <p class="section-text">Kardder was my first product role, and I learned the process largely by doing it, with daily critique from both CEOs and the CTO. Next time I'd make far more lo-fi mockups before worrying about color, type, or placement. It also confirmed that I love this work, and that good design takes patience and room to explore many directions before choosing one.</p>
+    </div>
+
+    <div class="next-project project-pager">
+        <div class="project-pager-inner">
+            <a href="autoimmune-fund.html" class="pager-link prev"><span class="pager-label">&#8592; Previous project</span><span class="pager-name">The AutoImmune Fund</span></a>
+            <a href="ai-process.html" class="pager-link next"><span class="pager-label">Next project &#8594;</span><span class="pager-name">AI-Assisted Wholesale Build</span></a>
+        </div>
+        <a href="index.html#portfolio" class="pager-all">All projects</a>
+    </div>
+
+    <footer>
+        <p class="footer-email">Email me: <a href="mailto:govdata0@gmail.com">govdata0@gmail.com</a></p>
+        <p class="footer-copy">&copy; 2026 by Govind O'Campo</p>
+    </footer>
+
+    <div class="lightbox" id="lightbox"><img src="" alt="Expanded view"><div class="lightbox-hint">Click anywhere to close</div></div>
+
+    <script>
+        // Scroll reveal
+        var observer = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+        // Lightbox: click any zoomable image to expand
+        var lb = document.getElementById('lightbox');
+        var lbImg = lb.querySelector('img');
+        document.querySelectorAll('img.zoomable').forEach(function(im) {
+            im.addEventListener('click', function(e) { e.stopPropagation(); lbImg.src = im.src; lb.classList.add('open'); });
+        });
+        lb.addEventListener('click', function() { lb.classList.remove('open'); lbImg.src = ''; });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { lb.classList.remove('open'); lbImg.src=''; } });
+
+        // Slideshows
+        document.querySelectorAll('.slideshow').forEach(function(ss) {
+            var slides = ss.querySelectorAll('.slide');
+            var dots = ss.querySelectorAll('.ss-dot');
+            var idx = 0;
+            function show(i) {
+                idx = (i + slides.length) % slides.length;
+                slides.forEach(function(s, j) { s.style.display = (j === idx) ? 'block' : 'none'; });
+                dots.forEach(function(d, j) { d.classList.toggle('active', j === idx); });
+            }
+            ss.querySelector('.ss-prev').addEventListener('click', function() { show(idx - 1); });
+            ss.querySelector('.ss-next').addEventListener('click', function() { show(idx + 1); });
+            dots.forEach(function(d, j) { d.addEventListener('click', function() { show(j); }); });
+            show(0);
+        });
+    </script>
+    <script>
+    (function () {
+        var bar = document.createElement('div'); bar.className = 'read-progress'; document.body.appendChild(bar);
+        var heads = Array.prototype.slice.call(document.querySelectorAll('.case-section h2.section-heading'));
+        var nav = document.createElement('div'); nav.className = 'section-nav'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Sections on this page');
+        var links = heads.map(function (h, i) {
+            var sec = h.closest('.case-section'); sec.id = sec.id || 'section-' + (i + 1);
+            var a = document.createElement('a'); a.href = '#' + sec.id;
+            var t = document.createElement('span'); t.className = 't'; t.textContent = h.textContent;
+            a.appendChild(t); a.appendChild(document.createElement('i')); nav.appendChild(a);
+            a.addEventListener('click', function (e) { e.preventDefault(); sec.scrollIntoView({ behavior: 'smooth' }); });
+            return { a: a, sec: sec };
+        });
+        if (links.length > 1) document.body.appendChild(nav);
+        function update() {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%';
+            var current = -1;
+            links.forEach(function (l, i) { if (l.sec.getBoundingClientRect().top < window.innerHeight * 0.45) current = i; });
+            links.forEach(function (l, i) { l.a.classList.toggle('active', i === current); });
+        }
+        window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+        var lb = document.createElement('div'); lb.className = 'zoom-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Image viewer');
+        var big = document.createElement('img'); big.alt = 'Expanded view'; var cap = document.createElement('p'); cap.className = 'zoom-cap';
+        var bp = document.createElement('button'); bp.className = 'zoom-arrow p'; bp.setAttribute('aria-label', 'Previous image'); bp.innerHTML = '&#8592;';
+        var bn = document.createElement('button'); bn.className = 'zoom-arrow n'; bn.setAttribute('aria-label', 'Next image'); bn.innerHTML = '&#8594;';
+        lb.appendChild(big); lb.appendChild(cap); lb.appendChild(bp); lb.appendChild(bn); document.body.appendChild(lb);
+        var shots = [], at = 0;
+        function show(i) {
+            at = (i + shots.length) % shots.length; var im = shots[at]; big.src = im.src; big.alt = im.alt;
+            cap.textContent = ''; var s = document.createElement('span'); s.textContent = (at + 1) + ' / ' + shots.length; cap.appendChild(s); cap.appendChild(document.createTextNode(im.alt));
+            bp.style.display = bn.style.display = shots.length > 1 ? '' : 'none'; lb.classList.add('open');
+        }
+        function close() { lb.classList.remove('open'); big.src = ''; }
+        lb.addEventListener('click', close);
+        bp.addEventListener('click', function (e) { e.stopPropagation(); show(at - 1); });
+        bn.addEventListener('click', function (e) { e.stopPropagation(); show(at + 1); });
+        document.addEventListener('keydown', function (e) {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1);
+        });
+        document.querySelectorAll('.case-section img, .phone-row img, .case-img-grid img').forEach(function (im) {
+            if (im.classList.contains('zoomable') || im.closest('a')) return;
+            im.classList.add('zoom-on'); var i = shots.push(im) - 1;
+            im.addEventListener('click', function () { show(i); });
+        });
+        var guide = document.createElement('div'); guide.className = 'page-guide';
+        var words = 0; document.querySelectorAll('.case-section').forEach(function (s) { words += s.textContent.trim().split(/\s+/).length; });
+        var mins = Math.max(1, Math.round(words / 200)), pics = document.querySelectorAll('img.zoom-on, img.zoomable').length;
+        var meta = document.createElement('p'); meta.className = 'page-guide-meta';
+        meta.textContent = 'Project 2 of 6 \u00b7 ' + mins + ' min read' + (pics ? ' \u00b7 ' + pics + (pics === 1 ? ' image' : ' images') + ', click to enlarge' : '');
+        guide.appendChild(meta);
+        var chips = document.createElement('div'); chips.className = 'page-guide-chips'; chips.setAttribute('role', 'navigation'); chips.setAttribute('aria-label', 'Jump to a section');
+        links.forEach(function (l, i) {
+            var a = document.createElement('a'); a.href = '#' + l.sec.id; var b = document.createElement('b'); b.textContent = '0' + (i + 1);
+            a.appendChild(b); a.appendChild(document.createTextNode(l.sec.querySelector('h2.section-heading').textContent));
+            a.addEventListener('click', function (e) { e.preventDefault(); l.sec.scrollIntoView({ behavior: 'smooth' }); });
+            chips.appendChild(a);
+        });
+        if (links.length > 1) guide.appendChild(chips);
+        var anchor = document.querySelector('.glance') || document.querySelector('.details-bar');
+        if (anchor) anchor.insertAdjacentElement('afterend', guide);
+    })();
+    </script>
+<script>
+(function () {
+    var groups = [
+        ['Featured', [['autoimmune-fund.html', 'The AutoImmune Fund'], ['kardder.html', 'Kardder'], ['ai-process.html', 'AI-Assisted Wholesale Build']]],
+        ['More work', [['klean-kravingz.html', 'KleanKravingz Website'], ['kk-bags.html', 'KleanKravingz Bags'], ['seed-to-serve.html', 'Seed to Serve LA']]],
+        ['Prototypes', [['icons.html', 'Icon library'], ['kardder-map.html', 'Kardder map']]]
+    ];
+    var here = (location.pathname.split('/').pop() || 'index.html');
+    var chev = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var rail = document.createElement('div'); rail.className = 'project-rail'; rail.setAttribute('role', 'navigation'); rail.setAttribute('aria-label', 'Projects');
+    var all = document.createElement('a'); all.className = 'pr-all'; all.href = 'index.html#portfolio'; all.textContent = 'All work'; rail.appendChild(all);
+    var spy = [];
+    function sectionsOf(doc) {
+        return Array.prototype.slice.call(doc.querySelectorAll('.case-section h2.section-heading')).map(function (h, i) {
+            var sec = h.closest('.case-section'); return { id: sec.id || 'section-' + (i + 1), title: h.textContent.trim(), sec: sec };
+        });
+    }
+    function fill(box, href, secs, live) {
+        var ol = document.createElement('ol');
+        secs.forEach(function (s) {
+            var li = document.createElement('li'); var a = document.createElement('a');
+            a.textContent = s.title; a.href = live ? '#' + s.id : href + '#' + s.id;
+            if (live) { s.sec.id = s.id; a.addEventListener('click', function (e) { e.preventDefault(); s.sec.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + s.id); }); spy.push({ a: a, sec: s.sec }); }
+            li.appendChild(a); ol.appendChild(li);
+        });
+        box.innerHTML = ''; box.appendChild(ol);
+    }
+    function setOpen(item, box, open) {
+        item.classList.toggle('is-open', open);
+        var btn = item.querySelector('.pr-toggle'); if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        box.style.height = open ? box.scrollHeight + 'px' : '0px';
+        box.setAttribute('aria-hidden', open ? 'false' : 'true');
+        box.querySelectorAll('a').forEach(function (a) { a.tabIndex = open ? 0 : -1; });
+    }
+    groups.forEach(function (g) {
+        var head = document.createElement('p'); head.className = 'pr-head'; head.textContent = g[0]; rail.appendChild(head);
+        g[1].forEach(function (p) {
+            var href = p[0], cur = href === here, isProto = g[0] === 'Prototypes';
+            var item = document.createElement('div'); item.className = 'pr-item' + (cur ? ' is-current' : '');
+            var row = document.createElement('div'); row.className = 'pr-row';
+            var name;
+            if (cur) { name = document.createElement('span'); name.className = 'pr-name'; name.setAttribute('aria-current', 'page'); }
+            else { name = document.createElement('a'); name.href = href; }
+            name.textContent = p[1]; row.appendChild(name); item.appendChild(row);
+            if (!isProto) {
+                var box = document.createElement('div'); box.className = 'pr-secs'; box.id = 'pr-' + href.replace('.html', '');
+                var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pr-toggle'; btn.innerHTML = chev;
+                btn.setAttribute('aria-controls', box.id); btn.setAttribute('aria-label', 'Sections in ' + p[1]);
+                row.appendChild(btn); item.appendChild(box);
+                var loaded = false;
+                if (cur) { fill(box, href, sectionsOf(document), true); loaded = true; }
+                btn.addEventListener('click', function () {
+                    var open = !item.classList.contains('is-open');
+                    if (!loaded && open) {
+                        loaded = true; box.innerHTML = '<p class="pr-wait">Loading sections</p>'; setOpen(item, box, true);
+                        fetch(href).then(function (r) { return r.text(); }).then(function (t) {
+                            fill(box, href, sectionsOf(new DOMParser().parseFromString(t, 'text/html')), false); setOpen(item, box, true);
+                        }).catch(function () { box.innerHTML = '<p class="pr-wait">Open the project to see its sections</p>'; setOpen(item, box, true); });
+                        return;
+                    }
+                    setOpen(item, box, open);
+                });
+                if (cur) { requestAnimationFrame(function () { setOpen(item, box, true); }); } else { setOpen(item, box, false); }
+            }
+            rail.appendChild(item);
+        });
+    });
+    document.body.appendChild(rail);
+    var blockers = Array.prototype.slice.call(document.querySelectorAll('.project-hero, .details-bar, .glance'));
+    var stop = document.querySelector('.project-pager') || document.querySelector('footer');
+    function update() {
+        var vh = window.innerHeight, rb = rail.getBoundingClientRect();
+        var clear = blockers.every(function (b) { return b.getBoundingClientRect().bottom < rb.top - 8; });
+        var show = clear && (!stop || stop.getBoundingClientRect().top > rb.top + Math.min(rail.scrollHeight, rb.height) + 24);
+        rail.classList.toggle('is-shown', !!show);
+        var current = -1;
+        spy.forEach(function (l, i) { if (l.sec.getBoundingClientRect().top < vh * 0.45) current = i; });
+        spy.forEach(function (l, i) { l.a.classList.toggle('active', i === current); });
+    }
+    window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+})();
+</script>
+</body>
+</html>
