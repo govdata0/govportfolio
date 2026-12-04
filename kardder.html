@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>if (/[?&]view=sheet/.test(location.search)) document.documentElement.classList.add('in-sheet');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kardder Case Study | Govind O'Campo, Product Designer</title>
     <meta name="description" content="How I led product design for Kardder, a location-based social app: research with UCLA students, the live map, onboarding, and 100+ screens, now live in the App Store.">
@@ -162,6 +163,26 @@ img.zoom-on { cursor: zoom-in; }
   .chip { min-height: 44px; }
   .process .loop { padding: 0; } .process .loop a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; }
 }
+/* project-rail: sections of this case study only */
+.project-rail { position: fixed; left: 1.5rem; top: 8.5rem; width: 188px; max-height: calc(100vh - 10rem); overflow-y: auto; scrollbar-width: none; z-index: 900; display: none; flex-direction: column; font-family: var(--font-body); opacity: 0; transform: translateX(-8px); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
+.project-rail::-webkit-scrollbar { display: none; }
+.project-rail.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.project-rail .pr-all { font-size: 0.85rem; font-weight: 500; color: rgba(13,27,42,0.62); text-decoration: none; margin-bottom: 1rem; align-self: flex-start; }
+.project-rail .pr-all:hover { color: var(--navy); }
+.project-rail .pr-name { font-size: 0.95rem; font-weight: 600; color: var(--navy); line-height: 1.3; margin: 0 0 0.4rem; }
+.pr-secs { list-style: none; margin: 0; padding: 0 0 0 0.75rem; border-left: 1px solid rgba(13,27,42,0.14); display: flex; flex-direction: column; gap: 0.05rem; }
+.pr-secs a { display: block; font-size: 0.82rem; line-height: 1.35; color: rgba(13,27,42,0.6); text-decoration: none; padding: 0.22rem 0; position: relative; transition: color 0.2s ease; }
+.pr-secs a:hover { color: var(--navy); }
+.pr-secs a.active { color: #C4231A; font-weight: 600; }
+.pr-secs a.active::before { content: ""; position: absolute; left: calc(-0.75rem - 1px); top: 0.22rem; bottom: 0.22rem; width: 2px; background: #C4231A; }
+.project-rail a:focus-visible { outline: 2px solid #C4231A; outline-offset: 2px; border-radius: 2px; }
+@media (min-width: 1280px) { .project-rail { display: flex; } .section-nav { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .project-rail { transition: none; } }
+/* in-sheet: page shown inside the homepage pop-up */
+html.in-sheet body > nav, html.in-sheet #navbar, html.in-sheet .read-progress, html.in-sheet .section-nav, html.in-sheet .project-pager, html.in-sheet footer { display: none !important; }
+html.in-sheet .project-hero { padding-top: 3.5rem !important; }
+html.in-sheet { scroll-padding-top: 1rem; }
+html.in-sheet .case-section { scroll-margin-top: 1.5rem; }
 </style>
 </head>
 <body>
@@ -313,7 +334,7 @@ img.zoom-on { cursor: zoom-in; }
     <div class="next-project project-pager">
         <div class="project-pager-inner">
             <a href="autoimmune-fund.html" class="pager-link prev"><span class="pager-label">&#8592; Previous project</span><span class="pager-name">The AutoImmune Fund</span></a>
-            <a href="ai-process.html" class="pager-link next"><span class="pager-label">Next project &#8594;</span><span class="pager-name">AI-Assisted Wholesale Build</span></a>
+            <a href="klean-kravingz.html" class="pager-link next"><span class="pager-label">Next project &#8594;</span><span class="pager-name">KleanKravingz Website</span></a>
         </div>
         <a href="index.html#portfolio" class="pager-all">All projects</a>
     </div>
@@ -419,5 +440,42 @@ img.zoom-on { cursor: zoom-in; }
         if (anchor) anchor.insertAdjacentElement('afterend', guide);
     })();
     </script>
+<script>
+(function () {
+    var secs = Array.prototype.slice.call(document.querySelectorAll('.case-section h2.section-heading')).map(function (h, i) {
+        var sec = h.closest('.case-section'); sec.id = sec.id || 'section-' + (i + 1); return { title: h.textContent.trim(), sec: sec };
+    });
+    if (secs.length < 2 || document.documentElement.classList.contains('in-sheet')) return;
+    var rail = document.createElement('div'); rail.className = 'project-rail'; rail.setAttribute('role', 'navigation'); rail.setAttribute('aria-label', 'Sections of this case study');
+    var all = document.createElement('a'); all.className = 'pr-all'; all.href = 'index.html#portfolio'; all.textContent = 'All work'; rail.appendChild(all);
+    var name = document.createElement('p'); name.className = 'pr-name'; name.textContent = (document.querySelector('.project-title') || {}).textContent || document.title; rail.appendChild(name);
+    var ol = document.createElement('ol'); ol.className = 'pr-secs'; var spy = [];
+    secs.forEach(function (s) {
+        var li = document.createElement('li'); var a = document.createElement('a'); a.href = '#' + s.sec.id; a.textContent = s.title;
+        a.addEventListener('click', function (e) { e.preventDefault(); s.sec.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + s.sec.id); });
+        li.appendChild(a); ol.appendChild(li); spy.push({ a: a, sec: s.sec });
+    });
+    rail.appendChild(ol); document.body.appendChild(rail);
+    var blockers = Array.prototype.slice.call(document.querySelectorAll('.project-hero, .details-bar, .glance'));
+    var stop = document.querySelector('.project-pager') || document.querySelector('footer');
+    function update() {
+        var vh = window.innerHeight, rb = rail.getBoundingClientRect();
+        var clear = blockers.every(function (b) { return b.getBoundingClientRect().bottom < rb.top - 8; });
+        var show = clear && (!stop || stop.getBoundingClientRect().top > rb.top + Math.min(rail.scrollHeight, rb.height) + 24);
+        rail.classList.toggle('is-shown', !!show);
+        var current = -1;
+        spy.forEach(function (l, i) { if (l.sec.getBoundingClientRect().top < vh * 0.45) current = i; });
+        spy.forEach(function (l, i) { l.a.classList.toggle('active', i === current); if (i === current) l.a.setAttribute('aria-current', 'location'); else l.a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+})();
+</script>
+<script>
+(function () {
+    if (!document.documentElement.classList.contains('in-sheet')) return;
+    document.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'); if (h.charAt(0) !== '#') a.target = '_top'; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.querySelector('.zoom-lb.open, .zoom-lb.is-open')) parent.postMessage({ sheet: 'close' }, location.origin); }, true);
+})();
+</script>
 </body>
 </html>
