@@ -127,7 +127,16 @@ footer { background: var(--red); color: var(--white); text-align: center; paddin
   .screen { border-radius: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { .sheet, .pin { transition: none; } }
-    </style>
+    /* phone-taps: 44px touch targets on phones */
+@media (max-width: 768px) {
+  .back-link, .pager-all, .proto-open, .proto-link a, .ro-link, .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .page-guide-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1.5rem; padding: 0 1.5rem 0.25rem; scroll-padding: 0 1.5rem; }
+  .page-guide-chips::-webkit-scrollbar { display: none; }
+  .page-guide-chips a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .chip { min-height: 44px; }
+  .process .loop { padding: 0; } .process .loop a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; }
+}
+</style>
 </head>
 <body>
     <nav class="top"><a href="index.html" class="nav-logo"><img src="go-logo.png" alt="Govind O'Campo"></a><a href="kardder.html" class="back-link">&#8592; Back to Case Study</a></nav>
