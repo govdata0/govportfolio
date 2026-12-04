@@ -99,7 +99,7 @@ footer { background: var(--red); padding: 2rem 3rem; display: flex; justify-cont
 .page-guide-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .page-guide-chips a { font-size: 0.82rem; font-weight: 500; color: var(--navy); text-decoration: none; border: 1px solid rgba(13,27,42,0.18); border-radius: 999px; padding: 0.35rem 0.85rem; background: rgba(255,255,255,0.6); transition: all 0.2s ease; }
 .page-guide-chips a:hover { border-color: var(--red); color: var(--red); }
-.page-guide-chips a b { color: var(--red); font-weight: 600; margin-right: 0.35rem; }
+.page-guide-chips a b { color: #C4231A; font-weight: 600; margin-right: 0.35rem; }
 @media (max-width: 768px) { .page-guide { padding: 2rem 1.5rem 0; } }
 .zoom-lb { flex-direction: column; gap: 0.9rem; }
 .zoom-lb img { max-height: 84vh; }
@@ -133,6 +133,15 @@ img.zoom-on { cursor: zoom-in; }
 .pager-all { display: inline-block; margin-top: 2.5rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; }
 .pager-all:hover { color: var(--white); }
 @media (max-width: 640px) { .project-pager-inner { grid-template-columns: 1fr; gap: 2.25rem; } .pager-link.next { text-align: left; align-items: flex-start; } }
+/* phone-taps: 44px touch targets on phones */
+@media (max-width: 768px) {
+  .back-link, .pager-all, .proto-open, .proto-link a, .ro-link, .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .page-guide-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1.5rem; padding: 0 1.5rem 0.25rem; scroll-padding: 0 1.5rem; }
+  .page-guide-chips::-webkit-scrollbar { display: none; }
+  .page-guide-chips a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .chip { min-height: 44px; }
+  .process .loop { padding: 0; } .process .loop a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; }
+}
 </style>
 </head>
 <body>
@@ -214,7 +223,7 @@ img.zoom-on { cursor: zoom-in; }
 
     <div class="next-project project-pager">
         <div class="project-pager-inner">
-            <a href="autoimmune-fund.html" class="pager-link prev"><span class="pager-label">&#8592; Previous project</span><span class="pager-name">The AutoImmune Fund</span></a>
+            <a href="kardder.html" class="pager-link prev"><span class="pager-label">&#8592; Previous project</span><span class="pager-name">Kardder</span></a>
             <a href="klean-kravingz.html" class="pager-link next"><span class="pager-label">Next project &#8594;</span><span class="pager-name">KleanKravingz Website</span></a>
         </div>
         <a href="index.html#portfolio" class="pager-all">All projects</a>

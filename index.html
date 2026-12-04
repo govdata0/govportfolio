@@ -148,7 +148,16 @@
         @media (max-width: 640px) { .work-group { flex-direction: column; align-items: flex-start; gap: 0.3rem; } .work-group::after { display: none; } }
         .inline-link { color: #C4231A; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .inline-link:hover { color: var(--navy); }
-    </style>
+    /* phone-taps: 44px touch targets on phones */
+@media (max-width: 768px) {
+  .back-link, .pager-all, .proto-open, .proto-link a, .ro-link, .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .page-guide-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1.5rem; padding: 0 1.5rem 0.25rem; scroll-padding: 0 1.5rem; }
+  .page-guide-chips::-webkit-scrollbar { display: none; }
+  .page-guide-chips a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .chip { min-height: 44px; }
+  .process .loop { padding: 0; } .process .loop a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; }
+}
+</style>
 </head>
 <body>
     <nav id="navbar">
@@ -169,8 +178,8 @@
         <div class="slider-wrapper reveal">
             <div class="slider-track" id="sliderTrack">
                 <p class="work-group">Featured work <small>Product, UX, and visual systems</small></p>
-                <a href="kardder.html" class="project-card"><div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,#1a2a3e,#0d1b2a);"></div><img src="kardder-logo.png" alt="Kardder Logo" class="project-thumb-img"></div><div class="project-info"><p class="project-tag">Product Design</p><h3 class="project-name">Kardder</h3><p class="project-desc">Research-led UX for a live social app: the map, shared interests, and onboarding.</p><dl class="project-facts"><div><dt>Role</dt><dd>Lead Product Designer &amp; Intern Supervisor</dd></div><div><dt>Timeline</dt><dd>Jan 2024 to Jun 2025</dd></div><div><dt>Tools</dt><dd>Figma, Adobe Illustrator</dd></div></dl><p class="project-cta">View case study &#8594;</p></div></a>
                 <a href="autoimmune-fund.html" class="project-card"><div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,#13302d,var(--navy-light));"></div><img src="af-logo.png" alt="The AutoImmune Fund logo" class="project-thumb-img"></div><div class="project-info"><p class="project-tag">Visual Communication Design</p><h3 class="project-name">The AutoImmune Fund</h3><p class="project-desc">60+ icons and a visual system for a health-focused venture fund.</p><dl class="project-facts"><div><dt>Role</dt><dd>Visual Communication Designer</dd></div><div><dt>Timeline</dt><dd>Aug 2026 to Present</dd></div><div><dt>Tools</dt><dd>Figma, PowerPoint</dd></div></dl><p class="project-cta">View case study &#8594;</p></div></a>
+                <a href="kardder.html" class="project-card"><div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,#1a2a3e,#0d1b2a);"></div><img src="kardder-logo.png" alt="Kardder Logo" class="project-thumb-img"></div><div class="project-info"><p class="project-tag">Product Design</p><h3 class="project-name">Kardder</h3><p class="project-desc">Research-led UX for a live social app: the map, shared interests, and onboarding.</p><dl class="project-facts"><div><dt>Role</dt><dd>Lead Product Designer &amp; Intern Supervisor</dd></div><div><dt>Timeline</dt><dd>Jan 2024 to Jun 2025</dd></div><div><dt>Tools</dt><dd>Figma, Adobe Illustrator</dd></div></dl><p class="project-cta">View case study &#8594;</p></div></a>
                 <a href="ai-process.html" class="project-card"><div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,#2a1a1a,var(--navy-light));"></div><img src="kk-wholesale-screenshot.png" alt="KleanKravingz wholesale portal" class="project-thumb-img"></div><div class="project-info"><p class="project-tag">Product Design &amp; UX/UI</p><h3 class="project-name">AI-Assisted Wholesale Build</h3><p class="project-desc">Using Claude and Figma AI to build faster and keep every design on-system.</p><dl class="project-facts"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Timeline</dt><dd>Nov 2025 to Present</dd></div><div><dt>Tools</dt><dd>Figma AI, Claude, Shopify</dd></div></dl><p class="project-cta">View case study &#8594;</p></div></a>
                 <p class="work-group more">More work <small>Brand, packaging, and web</small></p>
                 <a href="klean-kravingz.html" class="project-card"><div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,var(--navy-light),#1a1a2e);"></div><img src="kk-logo.png" alt="Klean Kravingz Logo" class="project-thumb-img"></div><div class="project-info"><p class="project-tag">Branding &amp; Web Design</p><h3 class="project-name">KleanKravingz Website</h3><p class="project-desc">Brand identity and web presence for a health-conscious snack company.</p><dl class="project-facts"><div><dt>Role</dt><dd>Founder</dd></div><div><dt>Timeline</dt><dd>July 2025 to Present</dd></div><div><dt>Tools</dt><dd>Shopify, Figma, Illustrator</dd></div></dl><p class="project-cta">View case study &#8594;</p></div></a>

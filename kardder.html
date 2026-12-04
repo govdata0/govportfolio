@@ -119,7 +119,7 @@ footer { background: var(--red); padding: 2rem 3rem; display: flex; justify-cont
 .page-guide-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .page-guide-chips a { font-size: 0.82rem; font-weight: 500; color: var(--navy); text-decoration: none; border: 1px solid rgba(13,27,42,0.18); border-radius: 999px; padding: 0.35rem 0.85rem; background: rgba(255,255,255,0.6); transition: all 0.2s ease; }
 .page-guide-chips a:hover { border-color: var(--red); color: var(--red); }
-.page-guide-chips a b { color: var(--red); font-weight: 600; margin-right: 0.35rem; }
+.page-guide-chips a b { color: #C4231A; font-weight: 600; margin-right: 0.35rem; }
 @media (max-width: 768px) { .page-guide { padding: 2rem 1.5rem 0; } }
 .zoom-lb { flex-direction: column; gap: 0.9rem; }
 .zoom-lb img { max-height: 84vh; }
@@ -153,6 +153,15 @@ img.zoom-on { cursor: zoom-in; }
 .pager-all { display: inline-block; margin-top: 2.5rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; }
 .pager-all:hover { color: var(--white); }
 @media (max-width: 640px) { .project-pager-inner { grid-template-columns: 1fr; gap: 2.25rem; } .pager-link.next { text-align: left; align-items: flex-start; } }
+/* phone-taps: 44px touch targets on phones */
+@media (max-width: 768px) {
+  .back-link, .pager-all, .proto-open, .proto-link a, .ro-link, .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .page-guide-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1.5rem; padding: 0 1.5rem 0.25rem; scroll-padding: 0 1.5rem; }
+  .page-guide-chips::-webkit-scrollbar { display: none; }
+  .page-guide-chips a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .chip { min-height: 44px; }
+  .process .loop { padding: 0; } .process .loop a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; }
+}
 </style>
 </head>
 <body>
@@ -201,7 +210,7 @@ img.zoom-on { cursor: zoom-in; }
         <h3 class="subsection-heading">Decision 1: Interests Out of Signup</h3>
         <p class="section-text">Watching students sign up, I saw attention drop within 2 to 3 seconds whenever a step felt long, far faster than I expected. Picking interests at signup was one of those steps. I made it optional and taught it later instead: a timed tutorial bubble appears the first time a signed-in user opens Explore, showing how a profile's interests work. The onboarding redesign cut 4 clicks from signup to the first meaningful interaction.</p>
         <h3 class="subsection-heading">Decision 2: Shapes on the Map</h3>
-        <p class="section-text">The map shows two things people want: matched profiles nearby, and events where a connection can turn into a meetup. At first both appeared the same way. Testing with my interns showed that giving profiles and events distinct shapes let people move through the map and find what they wanted without confusion.</p>
+        <p class="section-text">The map shows two things people want: matched profiles nearby, and events where a connection can turn into a meetup. At first both appeared the same way. I put the map in front of about 20 students. In the first round, roughly 13 understood it after some effort, and 7 got lost on what each icon meant. That count is my own estimate, not a tracked test, but it showed the icons needed clearer meaning. Giving profiles and events distinct shapes let people move through the map and find what they wanted.</p>
         <h3 class="subsection-heading">What I Tried and Ruled Out</h3>
         <p class="section-text">Most screens went through several versions before one shipped. Here are three, with what I tried and why the final won.</p>
         <div class="ro-card reveal">
@@ -303,8 +312,8 @@ img.zoom-on { cursor: zoom-in; }
 
     <div class="next-project project-pager">
         <div class="project-pager-inner">
-            <a href="seed-to-serve.html" class="pager-link prev"><span class="pager-label">&#8592; Previous project</span><span class="pager-name">Seed to Serve LA</span></a>
-            <a href="autoimmune-fund.html" class="pager-link next"><span class="pager-label">Next project &#8594;</span><span class="pager-name">The AutoImmune Fund</span></a>
+            <a href="autoimmune-fund.html" class="pager-link prev"><span class="pager-label">&#8592; Previous project</span><span class="pager-name">The AutoImmune Fund</span></a>
+            <a href="ai-process.html" class="pager-link next"><span class="pager-label">Next project &#8594;</span><span class="pager-name">AI-Assisted Wholesale Build</span></a>
         </div>
         <a href="index.html#portfolio" class="pager-all">All projects</a>
     </div>
@@ -396,7 +405,7 @@ img.zoom-on { cursor: zoom-in; }
         var words = 0; document.querySelectorAll('.case-section').forEach(function (s) { words += s.textContent.trim().split(/\s+/).length; });
         var mins = Math.max(1, Math.round(words / 200)), pics = document.querySelectorAll('img.zoom-on, img.zoomable').length;
         var meta = document.createElement('p'); meta.className = 'page-guide-meta';
-        meta.textContent = 'Project 1 of 6 \u00b7 ' + mins + ' min read' + (pics ? ' \u00b7 ' + pics + (pics === 1 ? ' image' : ' images') + ', click to enlarge' : '');
+        meta.textContent = 'Project 2 of 6 \u00b7 ' + mins + ' min read' + (pics ? ' \u00b7 ' + pics + (pics === 1 ? ' image' : ' images') + ', click to enlarge' : '');
         guide.appendChild(meta);
         var chips = document.createElement('div'); chips.className = 'page-guide-chips'; chips.setAttribute('role', 'navigation'); chips.setAttribute('aria-label', 'Jump to a section');
         links.forEach(function (l, i) {
