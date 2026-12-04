@@ -149,21 +149,31 @@
         .inline-link { color: #C4231A; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .inline-link:hover { color: var(--navy); }
         /* michelle-layout: light work grid, project pop-up, About */
-        .hero { justify-content: flex-start; padding: 8.5rem 3rem 1rem; }
-        .hero-content { text-align: left; max-width: 1144px; width: 100%; margin: 0 auto; }
-        .hero-name { font-size: clamp(3rem, 6.5vw, 5.5rem); }
-        .hero-title { max-width: 34rem; font-size: 1.1rem; line-height: 1.55; letter-spacing: 0; }
+        .hero { justify-content: center; padding: 7.25rem 3rem 0.5rem; }
+        .hero .hero-title { margin-bottom: 1.25rem; }
+        .hero-content { text-align: center; max-width: 900px; width: 100%; margin: 0 auto; }
+        .hero-name { font-size: clamp(2.75rem, 5.5vw, 4.75rem); margin-bottom: 0.75rem; }
+        .hero-title { max-width: 34rem; margin-left: auto; margin-right: auto; font-weight: 600; color: var(--navy); font-size: 1.1rem; line-height: 1.55; letter-spacing: 0; }
         .hero-industries-label { margin-top: 0; }
-        .hero-industries { justify-content: flex-start; margin: 0; }
+        .hero-industries { justify-content: center; margin: 0; }
         .hero-bg { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
-        .portfolio { background: var(--cream); padding: 3rem 0 6rem; overflow: visible; }
+        .portfolio { background: var(--cream); padding: 2rem 0 6rem; overflow: visible; }
         .portfolio::before { display: none; }
         .work-wrap { max-width: 1240px; margin: 0 auto; padding: 0 3rem; }
-        .work-intro { border-top: 1px solid rgba(13,27,42,0.12); padding-top: 2rem; margin-bottom: 1.75rem; }
+        .work-intro { border-top: 1px solid rgba(13,27,42,0.12); padding-top: 1.75rem; margin-bottom: 1.5rem; }
+        .work-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .work-tab { font: 600 1.05rem/1 var(--font-body); color: var(--gray); background: transparent; border: 1px solid rgba(13,27,42,0.18); border-radius: 999px; padding: 0 1.15rem; min-height: 44px; cursor: pointer; transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+        .work-tab:hover { color: var(--navy); border-color: rgba(13,27,42,0.35); }
+        .work-tab[aria-selected="true"] { color: #C4231A; background: rgba(224,43,32,0.08); border-color: rgba(196,35,26,0.45); }
+        .work-tab:focus-visible { outline: 2px solid #C4231A; outline-offset: 2px; }
+        .work-intro .work-sub { margin-top: 0.9rem; }
+        .work-grid[hidden] { display: none; }
+        .work-grid.is-swapping .w-card { animation: tabIn 0.3s ease both; }
+        @keyframes tabIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .work-grid.is-swapping .w-card { animation: none; } }
         .work-title { font-family: var(--font-display); font-size: 2.25rem; letter-spacing: 0.02em; font-weight: 400; color: var(--navy); line-height: 1; }
         .work-sub { color: var(--gray); margin-top: 0.5rem; font-size: 1rem; }
         .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
-        .work-other { grid-template-columns: repeat(3, 1fr); }
         .work-group-title { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--navy); margin: 4rem 0 1.25rem; display: flex; align-items: center; gap: 1rem; }
         .work-group-title::after { content: ""; flex: 1; height: 1px; background: rgba(13,27,42,0.12); }
         .w-card { display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; color: inherit; }
@@ -171,7 +181,25 @@
         .w-tile { position: relative; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; background: var(--navy-light); box-shadow: inset 0 0 0 1px rgba(13,27,42,0.08); transition: transform 0.3s ease; margin-bottom: 0.55rem; }
         .w-wide .w-tile { aspect-ratio: 2 / 1; }
         .w-wide .w-tile img { object-position: center top; }
-        .w-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+        .w-tile { display: flex; align-items: center; justify-content: center; }
+        .w-tile picture { display: contents; }
+        .w-tile .w-logo.w-shot { width: auto; height: auto; max-width: 56%; max-height: 52%; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+        .w-tile picture.w-prev { display: block; position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 0.35s ease; }
+        .w-prev img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+        .w-tile .w-logo { transition: opacity 0.3s ease, transform 0.5s ease; }
+        @media (hover: hover) {
+            .w-card:hover .w-prev, .w-card:focus-visible .w-prev { opacity: 1; }
+            .w-card:hover .w-logo, .w-card:focus-visible .w-logo { opacity: 0; }
+        }
+        .w-tile .w-logo { position: relative; width: 60%; max-height: 52%; object-fit: contain; margin-bottom: 2.75rem; transition: transform 0.5s ease; }
+        .hero-industries-label { font-size: 0.8rem; }
+        @media (max-width: 760px) {
+            .portfolio { padding: 2rem 0 3.5rem; }
+            .w-tile .w-logo { max-height: 48%; margin-bottom: 3rem; }
+            .about-visual { max-width: 240px; }
+            .about-hi { margin-bottom: 0.6rem; }
+        }
+        .w-card:hover .w-logo { transform: scale(1.04); }
         .w-card:hover .w-tile { transform: scale(0.99); }
         .w-pill { position: absolute; left: 0.85rem; bottom: 0.85rem; z-index: 1; display: inline-flex; align-items: center; gap: 0.45rem; background: var(--white); color: var(--navy); border-radius: 999px; padding: 0.4rem 0.85rem; font-size: 0.92rem; font-weight: 500; box-shadow: 0 2px 10px rgba(13,27,42,0.12); }
         .w-yr { color: #6b7280; }
@@ -182,7 +210,6 @@
         .w-card:hover .w-desc { color: var(--navy); }
         .w-card:focus-visible { outline: none; }
         .w-card:focus-visible .w-tile { outline: 3px solid #C4231A; outline-offset: 3px; }
-        @media (max-width: 1000px) { .work-other { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 760px) {
             .hero { padding: 6.5rem 1.5rem 0.5rem; }
             .work-wrap { padding: 0 1.5rem; }
@@ -193,6 +220,8 @@
         .about { padding: 6rem 3rem; background: var(--white); }
         .about-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 4.5rem; align-items: start; }
         .about-photo { border-radius: 22px; box-shadow: none; }
+        .about-visual { margin: 0; }
+        .about-cap { margin-top: 0.75rem; font-size: 0.88rem; color: var(--gray); }
         .about-hi { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; color: var(--navy); margin-bottom: 1rem; }
         .about-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 1.75rem; padding: 0; color: var(--gray); font-size: 0.95rem; }
         .about-meta li { display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -252,43 +281,48 @@
         <div class="hero-content">
             <h1 class="hero-name">Govind <span>O'Campo</span></h1>
             <p class="hero-title">Designer who ships: mobile apps, e-commerce, and design systems, grounded in cognitive science.</p>
-            <p class="hero-industries-label">Industries</p><ul class="hero-industries"><li>Health &amp; biotech investing</li><li>Consumer social apps</li><li>E-commerce &amp; CPG</li><li>Nonprofit</li></ul>
+            <ul class="hero-industries"><li>Health &amp; biotech investing</li><li>Consumer social apps</li><li>E-commerce &amp; CPG</li><li>Nonprofit</li></ul>
         </div>
     </section>
     <section class="portfolio" id="portfolio">
         <div class="work-wrap">
-            <div class="work-intro reveal"><h2 class="work-title">Selected work</h2><p class="work-sub">Mobile apps, e-commerce, packaging, and nonprofit web design. Open any project to preview it here.</p></div>
-            <div class="work-grid work-featured reveal">
-                <a href="autoimmune-fund.html" class="w-card w-wide" data-sheet>
-                    <div class="w-tile"><picture><source type="image/webp" srcset="card-af-800.webp 800w, card-af-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 1240px"><img src="card-af-800.jpg" alt="Framework slide with the Fund's science icons" width="800" height="450" loading="lazy" decoding="async"></picture><span class="w-pill">The AutoImmune Fund <span class="w-yr">2026</span></span></div>
+            <div class="work-intro reveal">
+                <div class="work-tabs" role="tablist" aria-label="Projects">
+                    <button type="button" class="work-tab" role="tab" id="tabSelected" aria-controls="panelSelected" aria-selected="true" data-sub="Product, UX, and visual systems. Open any project to preview it here.">Selected work</button>
+                    <button type="button" class="work-tab" role="tab" id="tabOther" aria-controls="panelOther" aria-selected="false" tabindex="-1" data-sub="Brand, packaging, web, and a design experiment with AI.">Other projects</button>
+                </div>
+                <p class="work-sub" aria-live="polite">Product, UX, and visual systems. Open any project to preview it here.</p>
+            </div>
+            <div class="work-grid work-featured reveal" role="tabpanel" id="panelSelected" aria-labelledby="tabSelected">
+                <a href="autoimmune-fund.html" class="w-card" data-sheet>
+                    <div class="w-tile" style="background:linear-gradient(135deg,#13302d,var(--navy-light));"><picture class="w-prev" aria-hidden="true"><source type="image/webp" srcset="card-af-800.webp"><img src="card-af-800.jpg" alt="" loading="lazy" decoding="async"></picture><img class="w-logo" src="af-logo.png" alt="The AutoImmune Fund logo" width="1543" height="300" loading="lazy" decoding="async"><span class="w-pill">The AutoImmune Fund <span class="w-yr">2026</span></span></div>
                     <p class="w-kind">Visual communication design</p>
                     <p class="w-desc">60+ icons and a visual system for a health-focused venture fund.</p>
                 </a>
                 <a href="kardder.html" class="w-card" data-sheet>
-                    <div class="w-tile"><picture><source type="image/webp" srcset="card-kardder-800.webp 800w, card-kardder-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 620px"><img src="card-kardder-800.jpg" alt="Three Kardder app screens on a coral background" width="800" height="486" loading="lazy" decoding="async"></picture><span class="w-pill">Kardder <span class="w-yr">2024 to 2025</span></span></div>
+                    <div class="w-tile" style="background:linear-gradient(135deg,#1a2a3e,#0d1b2a);"><picture class="w-prev" aria-hidden="true"><source type="image/webp" srcset="card-kardder-800.webp"><img src="card-kardder-800.jpg" alt="" loading="lazy" decoding="async"></picture><img class="w-logo" src="kardder-logo.png" alt="Kardder logo" width="336" height="342" loading="lazy" decoding="async"><span class="w-pill">Kardder <span class="w-yr">2024 to 2025</span></span></div>
                     <p class="w-kind">Product design</p>
                     <p class="w-desc">Research-led UX for a live social app: the map, shared interests, and onboarding.</p>
                 </a>
                 <a href="klean-kravingz.html" class="w-card" data-sheet>
-                    <div class="w-tile"><picture><source type="image/webp" srcset="card-kk-web-800.webp 800w, card-kk-web-1333.webp 1333w" sizes="(max-width: 760px) 100vw, 620px"><img src="card-kk-web-800.jpg" alt="KleanKravingz storefront homepage" width="800" height="472" loading="lazy" decoding="async"></picture><span class="w-pill">KleanKravingz Website <span class="w-yr">2025</span></span></div>
+                    <div class="w-tile" style="background:linear-gradient(135deg,var(--navy-light),#1a1a2e);"><picture class="w-prev" aria-hidden="true"><source type="image/webp" srcset="card-kk-web-800.webp"><img src="card-kk-web-800.jpg" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="kk-logo-clear.webp"><img class="w-logo" src="kk-logo-clear.png" alt="KleanKravingz logo" width="1000" height="420" loading="lazy" decoding="async"></picture><span class="w-pill">KleanKravingz Website <span class="w-yr">2025</span></span></div>
                     <p class="w-kind">E-commerce design and build</p>
                     <p class="w-desc">Brand identity and a Shopify storefront for a health-conscious snack company.</p>
                 </a>
             </div>
-            <h3 class="work-group-title reveal">Other projects</h3>
-            <div class="work-grid work-other reveal">
+            <div class="work-grid work-other reveal" role="tabpanel" id="panelOther" aria-labelledby="tabOther" hidden>
                 <a href="ai-process.html" class="w-card" data-sheet>
-                    <div class="w-tile"><picture><source type="image/webp" srcset="card-ai-800.webp 800w, card-ai-1148.webp 1148w" sizes="(max-width: 760px) 100vw, 620px"><img src="card-ai-800.jpg" alt="KleanKravingz wholesale ordering page" width="800" height="585" loading="lazy" decoding="async"></picture><span class="w-badge">Experiment</span><span class="w-pill">AI-Assisted Wholesale Build <span class="w-yr">2025</span></span></div>
+                    <div class="w-tile" style="background:linear-gradient(135deg,#2a1a1a,var(--navy-light));"><picture class="w-prev" aria-hidden="true"><source type="image/webp" srcset="card-ai-wire-800.webp"><img src="card-ai-wire-800.jpg" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="kk-wholesale-900.webp"><img class="w-logo w-shot" src="kk-wholesale-screenshot.png" alt="KleanKravingz wholesale portal" width="1148" height="840" loading="lazy" decoding="async"></picture><span class="w-badge">Experiment</span><span class="w-pill">AI-Assisted Wholesale Build <span class="w-yr">2025</span></span></div>
                     <p class="w-kind">Design experiment</p>
                     <p class="w-desc">An experiment in using AI to build an interactive design: my wholesale portal, turned into working Shopify code.</p>
                 </a>
                 <a href="kk-bags.html" class="w-card" data-sheet>
-                    <div class="w-tile"><picture><source type="image/webp" srcset="card-kk-bags-800.webp 800w, card-kk-bags-1149.webp 1149w" sizes="(max-width: 760px) 100vw, 620px"><img src="card-kk-bags-800.jpg" alt="Four KleanKravingz gummy bag flavors" width="800" height="500" loading="lazy" decoding="async"></picture><span class="w-pill">KleanKravingz Bags <span class="w-yr">2025</span></span></div>
+                    <div class="w-tile" style="background:linear-gradient(135deg,#2a1520,var(--navy-light));"><picture class="w-prev" aria-hidden="true"><source type="image/webp" srcset="card-kk-bags-800.webp"><img src="card-kk-bags-800.jpg" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="kk-bags-clear.webp"><img class="w-logo" src="kk-bags-clear.png" alt="KleanKravingz gummy bag" width="560" height="740" loading="lazy" decoding="async"></picture><span class="w-pill">KleanKravingz Bags <span class="w-yr">2025</span></span></div>
                     <p class="w-kind">Package design</p>
                     <p class="w-desc">Product packaging for a line of health-conscious gummy snacks.</p>
                 </a>
                 <a href="seed-to-serve.html" class="w-card" data-sheet>
-                    <div class="w-tile"><picture><source type="image/webp" srcset="card-sts-800.webp 800w, card-sts-1223.webp 1223w" sizes="(max-width: 760px) 100vw, 620px"><img src="card-sts-800.jpg" alt="Seed to Serve LA homepage" width="800" height="445" loading="lazy" decoding="async"></picture><span class="w-pill">Seed to Serve LA <span class="w-yr">2026</span></span></div>
+                    <div class="w-tile" style="background:linear-gradient(135deg,#1a2e1a,var(--navy-light));"><picture class="w-prev" aria-hidden="true"><source type="image/webp" srcset="card-sts-800.webp"><img src="card-sts-800.jpg" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="seed-to-serve-medallion.webp"><img class="w-logo" src="seed-to-serve-medallion.png" alt="Seed to Serve LA logo" width="640" height="640" loading="lazy" decoding="async"></picture><span class="w-pill">Seed to Serve LA <span class="w-yr">2026</span></span></div>
                     <p class="w-kind">Nonprofit web design</p>
                     <p class="w-desc">Website design for a food sustainability initiative.</p>
                 </a>
@@ -297,12 +331,13 @@
     </section>
     <section class="about" id="about">
         <div class="about-wrap">
-            <div class="about-visual reveal"><img src="govind-photo.jpg" alt="Govind O'Campo" class="about-photo" loading="lazy"></div>
+            <figure class="about-visual reveal"><img src="govind-photo.jpg" alt="Govind O'Campo with a camera" class="about-photo" loading="lazy"><figcaption class="about-cap">Practicing photography at the Huntington Library.</figcaption></figure>
             <div class="about-body reveal">
                 <h2 class="about-hi">Hi, I'm Govind!</h2>
-                <ul class="about-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Pasadena, CA</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>B.S. Cognitive Science, UCLA</li></ul>
-                <p class="about-p">At Kardder I owned the app's UX end to end, from onboarding to the live map. I founded KleanKravingz and designed its brand and storefront. Right now I'm designing visual and icon systems for a health-focused venture fund.</p>
-                <p class="about-p">Next, I want a product designer role where I can keep doing UX research, work closely with engineering and marketing, and design across apps and websites.</p>
+                <ul class="about-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>B.S. Cognitive Science, UCLA</li></ul>
+                <p class="about-p">I've always loved technology, business, and how the principles of design can work together to make novel products for people. One of my favorite feelings is knowing a design is beautiful, simple, and connects with the person using it.</p>
+                <p class="about-p">Through cognitive science I found mindful meditation, which sparked my obsession with mindfulness. That practice is essential to how I understand detail and flow in my craft, and in every part of how I live my life.</p>
+                <p class="about-p">My journey in design throws me in every direction, and each one makes me more insightful about designing well in any subject I can get my hands and eyes on.</p>
                 <p class="about-p about-small">This site is plain HTML and CSS, deployed from GitHub. <a href="https://github.com/govdata0/govportfolio" target="_blank" rel="noopener noreferrer" class="inline-link">See the code</a>.</p>
                 <h3 class="about-sub">Experience</h3>
                 <ol class="exp">
@@ -311,8 +346,6 @@
                     <li><a href="klean-kravingz.html" data-sheet><span class="exp-org">KleanKravingz</span><span class="exp-role">Founder</span><span class="exp-yr">2025 to now</span></a></li>
                     <li><a href="kardder.html" data-sheet><span class="exp-org">Kardder</span><span class="exp-role">Lead Product Designer &amp; Intern Supervisor</span><span class="exp-yr">2024 to 2025</span></a></li>
                 </ol>
-                <h3 class="about-sub">Education</h3>
-                <ol class="exp"><li><div><span class="exp-org">UCLA</span><span class="exp-role">B.S. Cognitive Science</span><span class="exp-yr">2023</span></div></li></ol>
                 <a href="#contact" class="btn btn-primary about-cta">Get in touch</a>
             </div>
         </div>
@@ -349,6 +382,28 @@
         revealElements.forEach(function(el) { observer.observe(el); });
         document.querySelectorAll('a[href^="#"]').forEach(function(a) { a.addEventListener('click', function(e) { e.preventDefault(); var t = document.querySelector(this.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); }); });
     </script>
+<script>
+(function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.work-tab'));
+    function select(t, focus) {
+        tabs.forEach(function (x) {
+            var on = x === t, panel = document.getElementById(x.getAttribute('aria-controls'));
+            x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+            panel.hidden = !on;
+            if (on) { panel.classList.remove('is-swapping'); void panel.offsetWidth; panel.classList.add('is-swapping'); panel.classList.add('visible'); }
+        });
+        document.querySelector('.work-sub').textContent = t.getAttribute('data-sub');
+        if (focus) t.focus();
+    }
+    tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(t, false); });
+        t.addEventListener('keydown', function (e) {
+            var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (n) { e.preventDefault(); select(tabs[(i + n + tabs.length) % tabs.length], true); }
+        });
+    });
+})();
+</script>
 <script>
 (function () {
     var sheet = document.createElement('div'); sheet.className = 'sheet'; sheet.setAttribute('aria-hidden', 'true');
