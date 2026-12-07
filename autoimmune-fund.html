@@ -168,6 +168,33 @@ html.in-sheet body > nav, html.in-sheet #navbar, html.in-sheet .read-progress, h
 html.in-sheet .project-hero { padding-top: 3.5rem !important; }
 html.in-sheet { scroll-padding-top: 1rem; }
 html.in-sheet .case-section { scroll-margin-top: 1.5rem; }
+
+/* website-redesign section: reuses existing patterns */
+.subsection-heading { font-family: var(--font-display); font-size: 1.6rem; color: var(--navy); margin: 2.5rem 0 1rem; letter-spacing: 0.02em; }
+.heading-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 2rem; }
+.heading-row .section-heading { margin-bottom: 0; }
+.status-pill { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C4231A; border: 1px solid rgba(196,35,26,0.45); border-radius: 999px; padding: 0.3rem 0.7rem; white-space: nowrap; }
+.section-list { margin: 0 0 1.5rem 1.25rem; padding: 0; }
+.section-list li { font-size: 1.05rem; line-height: 1.7; color: var(--gray); margin-bottom: 0.35rem; }
+.section-list li::marker { color: #C4231A; }
+.case-section img.case-img[width] { height: auto; }
+.phone-pair { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 2.5rem; align-items: start; margin: 2.5rem 0 2rem; }
+.phone-pair img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+.phone-pair .subsection-heading { margin-top: 0; }
+.phone-clip { position: relative; max-height: 560px; overflow: hidden; border-radius: 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+.phone-clip img { box-shadow: none; border-radius: 0; display: block; }
+.phone-clip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(to bottom, rgba(242,240,237,0), var(--cream)); pointer-events: none; }
+.iter-log { list-style: none; margin: 0.5rem 0 0; padding: 0 0 0 1.5rem; border-left: 2px solid rgba(13,27,42,0.12); }
+.iter-log li { position: relative; padding: 0 0 1.4rem; }
+.iter-log li:last-child { padding-bottom: 0; }
+.iter-log li::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: 0.3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--cream); border: 2px solid rgba(13,27,42,0.3); }
+.iter-log li.is-done::before { background: #C4231A; border-color: #C4231A; }
+.iter-log li.is-now::before { background: var(--cream); border-color: #C4231A; box-shadow: 0 0 0 4px rgba(224,43,32,0.15); }
+.iter-step { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; color: #C4231A; margin-bottom: 0.2rem; }
+.iter-log li.is-next .iter-step { color: var(--gray); }
+.iter-log p { font-size: 1.02rem; line-height: 1.6; color: var(--gray); margin: 0; }
+.proto-link a:focus-visible, .case-section img.zoomable:focus-visible { outline: 2px solid #C4231A; outline-offset: 3px; }
+@media (max-width: 640px) { .phone-pair { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .phone-clip { max-width: 220px; } .subsection-heading { font-size: 1.4rem; } }
 </style>
 </head>
 <body>
@@ -177,7 +204,7 @@ html.in-sheet .case-section { scroll-margin-top: 1.5rem; }
         <div class="project-hero-content">
             <p class="project-tag">Visual Communication Design</p>
             <h1 class="project-title">The AutoImmune Fund</h1>
-            <p class="project-subtitle">Building a scalable visual communication system for a health-focused venture fund's investor materials.</p>
+            <p class="project-subtitle">Redesigning the website and building the visual communication system for a health-focused venture fund.</p>
         </div>
     </section>
 
@@ -185,7 +212,7 @@ html.in-sheet .case-section { scroll-margin-top: 1.5rem; }
         <div class="details-grid">
             <div class="detail-item"><p class="detail-label">Role</p><p class="detail-value">Visual Communication Designer</p></div>
             <div class="detail-item"><p class="detail-label">Timeline</p><p class="detail-value">Aug 2026 to Present</p></div>
-            <div class="detail-item"><p class="detail-label">Tools</p><p class="detail-value">Figma, PowerPoint</p></div>
+            <div class="detail-item"><p class="detail-label">Tools</p><p class="detail-value">Figma, PowerPoint, HTML/CSS</p></div>
             <div class="detail-item"><p class="detail-label">Type</p><p class="detail-value">Brand &amp; Visual Systems</p></div>
         </div>
     </div>
@@ -197,8 +224,52 @@ html.in-sheet .case-section { scroll-margin-top: 1.5rem; }
     </div>
 
 
-    <div class="case-section reveal">
+    <div class="case-section reveal" id="website-redesign">
         <p class="section-label">01</p>
+        <div class="heading-row"><h2 class="section-heading">Website Redesign</h2><span class="status-pill">In progress</span></div>
+        <h3 class="subsection-heading">The brief</h3>
+        <p class="section-text">The founder asked me to review the live site against the Fund's revised color palette, and to put the fellows on it so the team doesn't look like one person.</p>
+        <h3 class="subsection-heading">The Fund's first draft</h3>
+        <img src="af-web-draft-overview.webp" alt="Six screens from the Fund's first website draft: hero, the wait, patient voices, why now, research, and closing" width="1600" height="1713" loading="lazy" decoding="async" class="case-img zoomable reveal">
+        <p class="img-caption">The Fund's first draft: a clickable prototype built before my review.</p>
+        <h3 class="subsection-heading">What I found</h3>
+        <ul class="section-list">
+            <li>Two Immune Stack layers numbered in the wrong order</li>
+            <li>One of the seven layers missing from the patient quotes</li>
+            <li>No team or fellows section</li>
+            <li>Off-white backgrounds the Color Guide doesn't allow, plus accent colors outside the palette</li>
+            <li>Six calls to action for three actions</li>
+        </ul>
+        <h3 class="subsection-heading">What I corrected in my own review</h3>
+        <p class="section-text">My first pass worked from screenshots and misread the buttons as off-palette; reading the code showed they were correct, and moved the real problems to the backgrounds and accents.</p>
+        <h3 class="subsection-heading">My revision</h3>
+        <img src="af-web-ba-1-hero.webp" alt="Before and after of the homepage hero: off-white background and extra colors in the draft, white background and palette colors in the revision" width="2000" height="739" loading="lazy" decoding="async" class="case-img zoomable reveal">
+        <p class="img-caption">Hero and colors: white ground from the Color Guide, accents kept inside the palette.</p>
+        <img src="af-web-ba-2-voices.webp" alt="Before and after of the patient voices section: unordered quote cards in the draft, the seven Immune Stack layers as filters in the revision" width="2000" height="804" loading="lazy" decoding="async" class="case-img zoomable reveal">
+        <p class="img-caption">Patient voices: all seven Immune Stack layers in order, as filters for the quotes.</p>
+        <img src="af-web-ba-3-team.webp" alt="Before and after of the team page: the live site shows only the founder, the revision adds her five vantage points and a fellows section" width="2000" height="849" loading="lazy" decoding="async" class="case-img zoomable reveal">
+        <p class="img-caption">Team: the founder's five vantage points, plus a fellows section so the Fund isn't one person.</p>
+        <div class="phone-pair reveal">
+            <div class="phone-clip"><img src="af-web-v2-phone.webp" alt="The revised site on a phone: hero, founder video, two figures, and the wait section stacked in one column" width="390" height="2400" loading="lazy" decoding="async" class="zoomable"></div>
+            <div>
+                <h3 class="subsection-heading">On a phone</h3>
+                <p class="section-text">Everything stacks in one column: what the Fund does and its two buttons come first, then the founder video and the two figures, then the wait. A visitor knows what the Fund invests in before they scroll. Tap the strip to see the full page.</p>
+            </div>
+        </div>
+        <p class="proto-link"><a href="af-website-revised.html">Open the revised prototype &#8594;</a></p>
+        <h3 class="subsection-heading">Iterations</h3>
+        <ol class="iter-log">
+            <li class="is-done"><span class="iter-step">Round 1</span><p>The Fund's first draft, built before my review.</p></li>
+            <li class="is-done"><span class="iter-step">Round 2</span><p>My audit and revision: palette fixed, Immune Stack in order, a team page with fellows.</p></li>
+            <li class="is-now"><span class="iter-step">Round 3 &middot; now</span><p>In review with the founder: confirm the fellows list and official figures.</p></li>
+            <li class="is-next"><span class="iter-step">Next</span><p>Build the live site. I'll add each new round here as it ships.</p></li>
+        </ol>
+    </div>
+
+
+    <div class="divider"><hr></div>
+    <div class="case-section reveal">
+        <p class="section-label">02</p>
         <h2 class="section-heading">The Icon Library</h2>
         <p class="section-text">I design and own a library of 60+ icons and the visual grammar that connects them, turning complex scientific and financing concepts into a clear, unified visual language for nontechnical investors and patients.</p>
         <div class="icon-library reveal">
@@ -271,14 +342,14 @@ html.in-sheet .case-section { scroll-margin-top: 1.5rem; }
 
     <div class="divider"><hr></div>
     <div class="case-section reveal">
-        <p class="section-label">02</p>
+        <p class="section-label">03</p>
         <h2 class="section-heading">The Problem</h2>
         <p class="section-text">Investment theses about autoimmune disease are dense with science and financing concepts. The Fund needed investors and patients without a technical background to understand them quickly, and to see one consistent visual identity across every deck, report, and one-pager.</p>
     </div>
 
     <div class="divider"><hr></div>
     <div class="case-section reveal">
-        <p class="section-label">03</p>
+        <p class="section-label">04</p>
         <h2 class="section-heading">The Visual Communication System</h2>
         <p class="section-text">I architect the Fund's visual communication system: brand standards and a reusable component library used across investment theses and stakeholder materials, and a redesign of the Fund's website, now underway.</p>
         <p class="section-text">The brand guide sets 14 named colors with fixed meanings (green is the Fund, blue is the outside world, warm tones carry the argument), two typefaces, Albert Sans and IBM Plex Sans, and rules for when each is used. Click any image to enlarge it.</p>
@@ -290,7 +361,7 @@ html.in-sheet .case-section { scroll-margin-top: 1.5rem; }
 
     <div class="divider"><hr></div>
     <div class="case-section reveal">
-        <p class="section-label">04</p>
+        <p class="section-label">05</p>
         <h2 class="section-heading">Framework Marks &amp; Visual Grammar</h2>
         <p class="section-text">Each of the Fund's three scientific frameworks gets its own shape and color: a circle for Immune Precision, a square for Accelerated Aging, and a triangle for Female Biology. The marks then carry through slides, reports, and charts.</p>
         <img src="af-framework-marks.png" alt="Brand guide page: the three framework marks" class="case-img zoomable reveal">
@@ -302,7 +373,7 @@ html.in-sheet .case-section { scroll-margin-top: 1.5rem; }
 
     <div class="divider"><hr></div>
     <div class="case-section reveal">
-        <p class="section-label">05</p>
+        <p class="section-label">06</p>
         <h2 class="section-heading">Decks, Reports &amp; Data Visualization</h2>
         <p class="section-text">I work directly with fund leadership to turn narrative storyboards into polished decks, reports, and data visualizations, keeping one visual identity across all investor-facing materials.</p>
         <p class="section-text">For The Autoimmune Decade, the Fund's 2026 sector report, I designed the cover, chapter spreads, and explanatory figures. Figure 1 walks a reader with no science background through how self-tolerance works, and how it fails, in two stages.</p>
@@ -315,11 +386,10 @@ html.in-sheet .case-section { scroll-margin-top: 1.5rem; }
 
     <div class="divider"><hr></div>
     <div class="case-section reveal">
-        <p class="section-label">06</p>
+        <p class="section-label">07</p>
         <h2 class="section-heading">Results &amp; Impact</h2>
         <p class="section-text">My role expanded from a single science icon project to the Fund's ongoing visual system: its icon library, framework graphics, and report design, with one visual identity carried through every piece.</p>
-        <p class="section-text">I present my work in formal reviews with fund leadership and work through the hardest icon problems with them day to day. The 2026 report is still in progress, and I'm now redesigning the Fund's website to explain the science of autoimmune disease, and why the Fund matters, more clearly.</p>
-        <div class="coming-next"><p class="coming-next-label">Coming next</p><p>The Fund's website redesign. I'll add it to this case study once it's finished.</p></div>
+        <p class="section-text">I present my work in formal reviews with fund leadership and work through the hardest icon problems with them day to day. The 2026 report is still in progress, and the website redesign at the top of this page is in review.</p>
     </div>
 
     <div class="next-project project-pager">
